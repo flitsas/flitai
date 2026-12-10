@@ -82,8 +82,8 @@ Subagentes en Markdown con frontmatter simple:
 
 ```markdown
 ---
-name: revisor
-description: Revisa cambios buscando bugs
+name: experto-facturacion
+description: Conoce el modelo de facturación del proyecto X
 tools: Read, Grep, Bash
 antigravity-tools: view_file, grep_search, run_command
 ---
