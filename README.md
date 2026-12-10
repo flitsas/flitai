@@ -7,41 +7,86 @@ cualquier proyecto. Lo gestiona [agentbus](https://github.com/flitsas/agentbus).
 
 ## Recibir los cambios del equipo
 
+No hay que hacer nada: la biblioteca **se actualiza sola**. Con agentbus v0.6.0,
+cada 4 horas, al abrir un cliente, trae los cambios del repo en segundo plano
+(`git pull --ff-only` y vuelve a enlazar), usando la sesión de `gh` de cada
+persona. Nunca mezcla ni descarta cambios locales: si algo impide el pull, no
+hace nada y lo indica en `agentbus doctor`. En una máquina nueva, el instalador
+la clona solo si la biblioteca local está vacía.
+
+Para recibir los cambios **ya**, sin esperar:
+
 ```bash
 agentbus library sync     # git pull + volver a enlazar en los clientes
-```
-
-Al abrir un cliente solo se vuelve a enlazar lo que ya tienes en local, **sin
-hacer pull**: para recibir los cambios del equipo hay que ejecutar `sync`.
-
-En una máquina nueva, la primera vez:
-
-```bash
-agentbus library clone git@github.com:flitsas/flitai.git
 ```
 
 ## Proponer cambios
 
 1. Crea una rama: `git checkout -b mi-cambio`
 2. Haz tus cambios y commit.
-3. Abre un pull request contra `main`.
-4. Tras el merge, cada persona ejecuta `agentbus library sync` en su máquina.
+3. Abre un pull request contra `main` (si `git push` te pide usuario y
+   contraseña, ejecuta una vez `gh auth setup-git`).
+4. Tras el merge, los cambios llegan solos al resto del equipo el mismo día.
+5. Al terminar, vuelve a `main`: mientras estés en tu rama, tus clientes usan
+   el contenido de esa rama.
+
+## Lo propio de cada proyecto: `.flitai/`
+
+La biblioteca es para lo que sirve en **cualquier** proyecto. Lo específico de
+uno (sus reglas de negocio, agentes de su dominio, comandos y skills propios)
+**no va aquí**: va en el repo del proyecto, en una carpeta `.flitai/` con el
+mismo formato (`skills/`, `agents/`, `commands/`, `rules/`). Se crea con
+`agentbus project init` y agentbus la enlaza en los clientes al abrirlos en el
+proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 
 ## Contenido actual
 
-- **Agentes:** `michael` (orquestador: dirige y decide cómo se implementa),
-  `anna` (planificadora: plan de trabajo y división en tareas), `adiris`
-  (diseño UI), `jiwoon` (frontend), `danny` (backend), `albert` (base de
-  datos), `william` (seguridad), `adriana` (revisión de código), `max` (QA),
-  `otto` (documentación), `tarhos` (devops).
-- **Skills:** `flujo-desarrollo` (de la épica de Azure a producción:
-  develop → staging → release, con evidencias y estados del work item) y
-  `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de
-  un proyecto a partir de su negocio y arquitectura).
-- **Scripts:** `git-rama`, `git-limpia-ramas` (git), `gh-pr` (GitHub),
-  `az-item`, `az-estado`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
-- **Reglas:** `flujo-equipo` (convenios mínimos del equipo).
-- **MCP:** `azure-devops`.
+### Agentes
+
+| Nombre | Descripción |
+|---|---|
+| `michael` | Orquestador: dirige al equipo, decide cómo se implementa y asigna el trabajo |
+| `anna` | Planificadora: análisis del requerimiento, riesgos y plan con tareas y dependencias |
+| `adiris` | Diseño UI: flujos de usuario, maquetas/artefactos, tokens y accesibilidad |
+| `jiwoon` | Frontend: componentes, vistas, estado, formularios y responsive |
+| `danny` | Backend: APIs, lógica de negocio, validación e integraciones |
+| `albert` | Base de datos: modelo, migraciones reversibles, índices y rendimiento |
+| `william` | Seguridad: revisión OWASP, secretos, auth y dependencias |
+| `adriana` | Revisión de código: diffs por severidad antes de mergear |
+| `max` | QA: pirámide de tests, bugs con test que falla primero, cobertura |
+| `otto` | Documentación: README, guías, API refs, changelog y ADRs |
+| `tarhos` | DevOps: pipelines Azure/GitHub Actions, releases y diagnóstico de builds |
+
+### Skills
+
+| Nombre | Descripción |
+|---|---|
+| `flujo-desarrollo` | De la épica de Azure a producción: develop → staging → release, con evidencias y estados del work item |
+| `disenar-agentes-proyecto` | Crea los agentes, reglas, comandos y skills específicos de un proyecto (en `.flitai/`) a partir de su negocio y arquitectura |
+
+### Scripts
+
+| Nombre | Descripción |
+|---|---|
+| `git-rama` | Crea una rama normalizada desde la base actualizada del remoto |
+| `git-limpia-ramas` | Borra ramas locales ya fusionadas en la base |
+| `gh-pr` | Sube la rama actual y crea el PR en GitHub (detecta el GitHub CLI real) |
+| `az-item` | Crea un work item en Azure DevOps y muestra su URL |
+| `az-estado` | Cambia el estado de un work item (Active, Resolved...) |
+| `az-pr` | Crea un PR en Azure DevOps desde la rama actual |
+| `az-build` | Lista ejecuciones de pipelines y muestra sus logs |
+
+### Reglas
+
+| Nombre | Descripción |
+|---|---|
+| `flujo-equipo` | Convenios mínimos del equipo: estados del work item, ramas, PR siempre, sin secretos |
+
+### MCP
+
+| Nombre | Descripción |
+|---|---|
+| `azure-devops` | Azure DevOps (oficial de Microsoft), con la sesión de `az login` de cada persona |
 
 ## Qué va en cada carpeta
 
