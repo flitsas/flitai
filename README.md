@@ -29,9 +29,11 @@ agentbus library clone git@github.com:flitsas/flitai.git
 
 ## Contenido actual
 
-- **Agentes:** `orquestador` (dirige y decide cómo se implementa), `planificador`
-  (plan de trabajo y división en tareas), `frontend`, `backend`, `base-de-datos`,
-  `disenador-ui`, `seguridad`, `revisor`, `documentador`, `qa`, `devops`.
+- **Agentes:** `michael` (orquestador: dirige y decide cómo se implementa),
+  `anna` (planificadora: plan de trabajo y división en tareas), `adiris`
+  (diseño UI), `jiwoon` (frontend), `danny` (backend), `albert` (base de
+  datos), `william` (seguridad), `adriana` (revisión de código), `max` (QA),
+  `otto` (documentación), `tarhos` (devops).
 - **Skills:** `flujo-desarrollo` (de la épica de Azure a producción:
   develop → staging → release, con evidencias y estados del work item) y
   `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de

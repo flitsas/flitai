@@ -5,7 +5,7 @@ description: Diseña los agentes, skills, comandos y reglas específicos de un p
 
 # Diseñar los agentes de un proyecto
 
-Los agentes de la biblioteca (`orquestador`, `frontend`, `backend`...) son
+Los agentes de la biblioteca (`michael`, `jiwoon`, `danny`...) son
 genéricos. Cada proyecto necesita además su propia capa: reglas de negocio que
 no se negocian, decisiones de arquitectura que ya se tomaron, y agentes con
 contexto de su dominio. Esta skill guía ese diseño.
@@ -88,7 +88,8 @@ Contexto del dominio que necesita: <reglas de negocio, módulos, vocabulario>.
 - **No muevas ni copies** configuraciones que la persona ya tenga en sus
   clientes sin preguntarle.
 - Los agentes de proyecto **complementan** a los de la biblioteca, no los
-  repiten: si escribes un "frontend" de proyecto, algo va mal.
+  repiten: si escribes un agente genérico de "frontend" en un proyecto, algo va
+  mal (para eso ya está `jiwoon` en la biblioteca).
 - Ningún secreto ni dato sensible en ningún archivo generado.
 - Revisa esta configuración cuando el proyecto cambie de arquitectura o de
   reglas de negocio: una regla obsoleta es peor que ninguna.

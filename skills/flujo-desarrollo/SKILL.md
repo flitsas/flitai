@@ -19,16 +19,16 @@ pequeño, se salta, pero las evidencias y los estados de Azure no se negocian.
 
 ## 1. Planificación — antes de escribir código
 
-Agentes: `orquestador` dirige, `planificador` escribe el plan.
+Agentes: `michael` dirige, `anna` escribe el plan.
 
 1. **Análisis riguroso del requerimiento**: qué se pide de verdad, qué criterios
    de aceptación hay que cubrir (todos), qué supuestos hay que validar.
 2. **Análisis de riesgos**: qué puede romperse, qué dependencias hay, qué datos
    o permisos hacen falta.
-3. **Diseño previo con artefacto**: si hay UI, `disenador-ui` produce primero
+3. **Diseño previo con artefacto**: si hay UI, `adiris` produce primero
    una **maqueta o artefacto visual** (wireframe, HTML estático) que se valida
-   antes de implementar. Si hay datos, `base-de-datos` propone el modelo.
-4. **Reunir a los agentes y ponerse de acuerdo**: el `orquestador` contrasta el
+   antes de implementar. Si hay datos, `albert` propone el modelo.
+4. **Reunir a los agentes y ponerse de acuerdo**: el `michael` contrasta el
    plan con los agentes que implementarán (frontend/backend/base-de-datos) y
    cierra una única versión: contratos de API, tareas, orden y responsables.
 5. El plan queda con: criterios de aceptación cubiertos, tareas con
@@ -38,7 +38,7 @@ Agentes: `orquestador` dirige, `planificador` escribe el plan.
 
 ## 2. Implementación
 
-Agentes: `backend`, `frontend`, `base-de-datos` (según toque).
+Agentes: `danny`, `jiwoon`, `albert` (según toque).
 
 - Rama de trabajo desde `develop`: `git-rama feature/<descripcion> develop`.
 - Cada agente implementa su parte respetando los contratos acordados.
@@ -46,7 +46,7 @@ Agentes: `backend`, `frontend`, `base-de-datos` (según toque).
 
 ## 3. Revisión y PR a develop
 
-1. `revisor` revisa el diff (y `seguridad` si toca auth, datos sensibles o
+1. `adriana` revisa el diff (y `william` si toca auth, datos sensibles o
    entrada externa). Las correcciones vuelven a quien desarrolló.
 2. PR de la rama a **`develop`** en GitHub: `gh-pr "<título>"`, enlazando el
    work item (AB#<id>) y con cómo probarlo.
@@ -56,14 +56,14 @@ Agentes: `backend`, `frontend`, `base-de-datos` (según toque).
 
 1. Se prueba el ambiente de desarrollo (lo que despliega `develop`).
 2. Se **adjuntan las evidencias al work item** en Azure: capturas, salidas de
-   pruebas, enlaces al build. `qa` ayuda a generarlas y organizarlas.
+   pruebas, enlaces al build. `max` ayuda a generarlas y organizarlas.
 3. Con las evidencias puestas: `az-estado <id> Resolved`.
 
 ## 5. Promoción a QA — rama staging
 
 - Con las evidencias listas se da paso a QA: merge de `develop` a **`staging`**
   (despliega el ambiente de QA).
-- **La persona de QA prueba en el ambiente QA.** El agente `qa` la apoya:
+- **La persona de QA prueba en el ambiente QA.** El agente `max` la apoya:
   casos de prueba, datos, reproducción de hallazgos, regresión automatizada.
 - Los hallazgos de QA vuelven al paso 2 (nueva rama desde `develop`).
 
@@ -71,7 +71,7 @@ Agentes: `backend`, `frontend`, `base-de-datos` (según toque).
 
 - Con las pruebas de QA exitosas, se **certifica** el pase: merge de `staging`
   a **`release`** (producción).
-- `devops` confirma despliegue y verifica en producción.
+- `tarhos` confirma despliegue y verifica en producción.
 - Con el pase a producción, **el desarrollo finaliza** y el work item se
   cierra en Azure.
 
