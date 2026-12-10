@@ -1,0 +1,163 @@
+# Biblioteca de IA
+
+Biblioteca compartida del equipo: skills, agentes, comandos, reglas, scripts,
+servidores MCP y definiciones de clientes. Todo lo que hay aquí queda disponible
+en todos los clientes de IA (Claude Code, Codex, Cursor, Antigravity...), en
+cualquier proyecto. Lo gestiona [agentbus](https://github.com/flitsas/agentbus).
+
+## Recibir los cambios del equipo
+
+```bash
+agentbus library sync     # git pull + volver a enlazar en los clientes
+```
+
+Al abrir un cliente solo se vuelve a enlazar lo que ya tienes en local, **sin
+hacer pull**: para recibir los cambios del equipo hay que ejecutar `sync`.
+
+En una máquina nueva, la primera vez:
+
+```bash
+agentbus library clone git@github.com:flitsas/flitai.git
+```
+
+## Proponer cambios
+
+1. Crea una rama: `git checkout -b mi-cambio`
+2. Haz tus cambios y commit.
+3. Abre un pull request contra `main`.
+4. Tras el merge, cada persona ejecuta `agentbus library sync` en su máquina.
+
+## Qué va en cada carpeta
+
+| Carpeta      | Contenido                                   | Cómo llega a cada cliente |
+|--------------|---------------------------------------------|---------------------------|
+| skills/      | `<nombre>/SKILL.md` (+ scripts y material)  | enlace en la carpeta de skills de cada cliente |
+| agents/      | `<nombre>.md` (subagentes)                  | enlace (Claude, Cursor) o `agent.json` generado (Antigravity) |
+| commands/    | `<nombre>.md` (comandos `/nombre`)          | enlace (Claude, Cursor, Codex prompts, Antigravity workflows) |
+| rules/       | `*.md` (instrucciones globales)             | bloque dentro de CLAUDE.md, AGENTS.md (Codex) y GEMINI.md (Antigravity) |
+| scripts/     | ejecutables                                 | se añaden al PATH de la terminal |
+| mcp/         | `<nombre>.json` (servidores MCP)            | se registran en la configuración de usuario de todos los clientes |
+| clients/     | `<id>.json` (definiciones de clientes de IA)| los lee agentbus |
+
+### skills/ — `<nombre>/SKILL.md`
+
+Estándar Agent Skills. Frontmatter mínimo:
+
+```markdown
+---
+name: mi-skill
+description: Qué hace y cuándo usarla. Sé específico: es lo que ve el modelo para decidir si la carga.
+---
+
+# Mi skill
+
+Instrucciones...
+```
+
+La skill puede llevar scripts y material de referencia en su misma carpeta
+(`skills/<nombre>/scripts/...`).
+
+> **Nota:** `skills/agentbus/` la gestiona el propio agentbus (la escribe y la
+> sobrescribe al actualizar) y está en `.gitignore`: no la subas ni la edites.
+
+### agents/ — `<nombre>.md`
+
+Subagentes en Markdown con frontmatter simple:
+
+```markdown
+---
+name: revisor
+description: Revisa cambios buscando bugs
+tools: Read, Grep, Bash
+antigravity-tools: view_file, grep_search, run_command
+---
+
+Instrucciones del agente...
+```
+
+- `name` y `description` son obligatorios.
+- `tools` usa los nombres de Claude (`Read`, `Grep`, `Bash`...); agentbus los
+  traduce al formato de cada cliente.
+- `antigravity-tools` es opcional: fija la lista exacta de herramientas para
+  Antigravity si la traducción automática no vale.
+
+### commands/ — `<nombre>.md`
+
+Comandos que se invocan como `/nombre`. Markdown sin frontmatter (o con
+frontmatter mínimo según el cliente). El cuerpo es el prompt que recibe el
+agente.
+
+### rules/ — `*.md`
+
+Instrucciones globales que se aplican siempre. Se insertan como un bloque
+marcado dentro de `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` y
+`~/.gemini/GEMINI.md`, sin tocar lo que cada persona haya escrito en esos
+archivos. Cursor guarda sus reglas de usuario en su configuración interna, así
+que no las recibe: para Cursor usa skills o los `AGENTS.md` del proyecto.
+
+### scripts/ — ejecutables
+
+Se añaden al PATH de la terminal (en terminales nuevas). En Linux y macOS se
+marcan como ejecutables automáticamente.
+
+### mcp/ — `<nombre>.json`
+
+Cada servidor MCP se define una sola vez aquí y agentbus lo registra en todos
+los clientes. Ejemplo:
+
+```json
+{
+  "description": "Para qué sirve, para las personas.",
+  "command": "npx",
+  "args": ["-y", "@paquete/servidor-mcp@1.2.3"],
+  "env": {"API_KEY": "${secret:MI_API_KEY}"},
+  "requires": ["node"]
+}
+```
+
+| Campo | Para qué |
+|---|---|
+| `command`, `args`, `env` | servidor local (stdio). Admiten `${env:NOMBRE}`, `${env:NOMBRE\|por defecto}` y `${secret:NOMBRE}` |
+| `url`, `headers` | servidor remoto (HTTP). Cada cliente hace su propio login (OAuth). No admite `${...}` |
+| `clients` | solo estos clientes, p. ej. `["claude", "cursor"]` (por defecto, todos) |
+| `requires` | programas que necesita; `agentbus doctor` avisa si faltan |
+| `disabled` | `true` para quitarlo de todos los clientes sin borrar el archivo |
+| `description` | para las personas |
+
+Reglas de oro:
+
+- **Nunca tokens en el repo.** Usa `${secret:NOMBRE}` y cada persona guarda el
+  suyo con `agentbus secrets set NOMBRE`. O el login propio de la herramienta
+  (por ejemplo `az login` en Azure DevOps).
+- **Versiones fijadas** (`@2.11.1`, no `@latest`): todo el equipo usa exactamente
+  la misma.
+- **Pocos servidores globales.** Cada servidor añade todas sus herramientas a
+  cada conversación, y con demasiadas el modelo elige peor. Limítalas con las
+  opciones del propio servidor.
+
+Borrar el archivo de la biblioteca quita el servidor de todos los clientes.
+
+### clients/ — `<id>.json`
+
+Definiciones de clientes de IA para que agentbus los reconozca sin recompilar.
+Un archivo con el mismo `id` que uno incluido (`claude`, `codex`, `cursor`,
+`agy`, `antigravity`) lo reemplaza. Formato (ejemplo completo en
+[`examples/clients/gemini.json`](https://github.com/flitsas/agentbus/blob/main/examples/clients/gemini.json)
+del repo de agentbus):
+
+```jsonc
+{
+  "id": "gemini",                        // id corto: agentes gemini-1, gemini-2...
+  "name": "Gemini CLI",
+  "commands": ["gemini"],                // binarios; con wrap=true se crea la función de shell
+  "detect": ["~/.gemini/settings.json"], // instalado si existe alguna ruta o comando
+  "wrap": true,                          // conectar al bus al abrirlo desde la terminal
+  "delivery": "notify",                  // hooks | heuristic | notify
+  "mcp": {"format": "json", "path": "~/.gemini/settings.json"},
+  "hooks": null,
+  "skills": ["~/.gemini/skills"],
+  "agents": [{"dir": "~/.gemini/agents", "format": "markdown"}]
+}
+```
+
+Rutas: admite `~` y `{env:VAR|valor por defecto}`.

@@ -1,0 +1,10 @@
+# Gestionada por agentbus: el binario la escribe y la sobrescribe al actualizar.
+# Con versiones distintas en cada máquina, subirla dejaría el repo siempre
+# con cambios y `git pull --ff-only` fallaría.
+skills/agentbus/
+
+# Archivos locales y de sistema
+.DS_Store
+Thumbs.db
+*.local.json
+.env*
