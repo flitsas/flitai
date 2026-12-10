@@ -32,11 +32,12 @@ agentbus library clone git@github.com:flitsas/flitai.git
 - **Agentes:** `orquestador` (dirige y decide cómo se implementa), `planificador`
   (plan de trabajo y división en tareas), `frontend`, `backend`, `base-de-datos`,
   `disenador-ui`, `seguridad`, `revisor`, `documentador`, `qa`, `devops`.
-- **Skills:** `flujo-desarrollo` (el proceso completo de idea a producción) y
+- **Skills:** `flujo-desarrollo` (de la épica de Azure a producción:
+  develop → staging → release, con evidencias y estados del work item) y
   `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de
   un proyecto a partir de su negocio y arquitectura).
 - **Scripts:** `git-rama`, `git-limpia-ramas` (git), `gh-pr` (GitHub),
-  `az-item`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
+  `az-item`, `az-estado`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
 - **Reglas:** `flujo-equipo` (convenios mínimos del equipo).
 - **MCP:** `azure-devops`.
 

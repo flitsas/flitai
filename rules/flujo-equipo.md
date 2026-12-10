@@ -1,6 +1,12 @@
 # Flujo del equipo (biblioteca flitAi)
 
-- Cambios en repos compartidos: rama + pull request; nunca push directo a `main`.
+- El trabajo nace como work item en Azure DevOps: se **activa** al empezar
+  (`az-estado <id> Active`) y se marca **Resolved** con evidencias adjuntas
+  tras probar el ambiente de desarrollo.
+- Ramas y ambientes: `develop` (desarrollo, PRs de trabajo) → `staging` (QA,
+  certifica la persona de QA) → `release` (producción). Ramas de trabajo
+  `feature/...` desde `develop` y PR de vuelta a `develop`.
+- Nunca push directo a `develop`, `staging` ni `release`: siempre pull request.
 - Commits: `tipo: descripción` (feat, fix, docs, refactor, test, chore).
 - Ningún secreto en código, configuración, tests ni documentación: variables de
   entorno, `agentbus secrets` o el gestor de secretos del proyecto.
