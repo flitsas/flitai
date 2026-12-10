@@ -41,19 +41,52 @@ proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 
 ## Contenido actual
 
-- **Agentes:** `michael` (orquestador: dirige y decide cómo se implementa),
-  `anna` (planificadora: plan de trabajo y división en tareas), `adiris`
-  (diseño UI), `jiwoon` (frontend), `danny` (backend), `albert` (base de
-  datos), `william` (seguridad), `adriana` (revisión de código), `max` (QA),
-  `otto` (documentación), `tarhos` (devops).
-- **Skills:** `flujo-desarrollo` (de la épica de Azure a producción:
-  develop → staging → release, con evidencias y estados del work item) y
-  `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de
-  un proyecto a partir de su negocio y arquitectura).
-- **Scripts:** `git-rama`, `git-limpia-ramas` (git), `gh-pr` (GitHub),
-  `az-item`, `az-estado`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
-- **Reglas:** `flujo-equipo` (convenios mínimos del equipo).
-- **MCP:** `azure-devops`.
+### Agentes
+
+| Nombre | Descripción |
+|---|---|
+| `michael` | Orquestador: dirige al equipo, decide cómo se implementa y asigna el trabajo |
+| `anna` | Planificadora: análisis del requerimiento, riesgos y plan con tareas y dependencias |
+| `adiris` | Diseño UI: flujos de usuario, maquetas/artefactos, tokens y accesibilidad |
+| `jiwoon` | Frontend: componentes, vistas, estado, formularios y responsive |
+| `danny` | Backend: APIs, lógica de negocio, validación e integraciones |
+| `albert` | Base de datos: modelo, migraciones reversibles, índices y rendimiento |
+| `william` | Seguridad: revisión OWASP, secretos, auth y dependencias |
+| `adriana` | Revisión de código: diffs por severidad antes de mergear |
+| `max` | QA: pirámide de tests, bugs con test que falla primero, cobertura |
+| `otto` | Documentación: README, guías, API refs, changelog y ADRs |
+| `tarhos` | DevOps: pipelines Azure/GitHub Actions, releases y diagnóstico de builds |
+
+### Skills
+
+| Nombre | Descripción |
+|---|---|
+| `flujo-desarrollo` | De la épica de Azure a producción: develop → staging → release, con evidencias y estados del work item |
+| `disenar-agentes-proyecto` | Crea los agentes, reglas, comandos y skills específicos de un proyecto (en `.flitai/`) a partir de su negocio y arquitectura |
+
+### Scripts
+
+| Nombre | Descripción |
+|---|---|
+| `git-rama` | Crea una rama normalizada desde la base actualizada del remoto |
+| `git-limpia-ramas` | Borra ramas locales ya fusionadas en la base |
+| `gh-pr` | Sube la rama actual y crea el PR en GitHub (detecta el GitHub CLI real) |
+| `az-item` | Crea un work item en Azure DevOps y muestra su URL |
+| `az-estado` | Cambia el estado de un work item (Active, Resolved...) |
+| `az-pr` | Crea un PR en Azure DevOps desde la rama actual |
+| `az-build` | Lista ejecuciones de pipelines y muestra sus logs |
+
+### Reglas
+
+| Nombre | Descripción |
+|---|---|
+| `flujo-equipo` | Convenios mínimos del equipo: estados del work item, ramas, PR siempre, sin secretos |
+
+### MCP
+
+| Nombre | Descripción |
+|---|---|
+| `azure-devops` | Azure DevOps (oficial de Microsoft), con la sesión de `az login` de cada persona |
 
 ## Qué va en cada carpeta
 
