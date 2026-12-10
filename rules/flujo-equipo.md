@@ -14,7 +14,10 @@
   reglas de negocio y de arquitectura mandan sobre las genéricas.
 - Handoffs entre agentes con agentbus: incluye objetivo, lo hecho, lo
   siguiente, decisiones, archivos y restricciones. Estado, no historial.
-- GitHub CLI: si `gh --version` no muestra "gh version", el `gh` del PATH no es
-  el oficial; usa `/usr/bin/gh`.
+- CLIs oficiales (`gh`, `az`...): otro programa con el mismo nombre puede estar
+  antes en el PATH. Antes de usarlo, comprueba que es el oficial
+  (`gh --version` debe mostrar "gh version", `az version` debe ser JSON con
+  "azure-cli") y fija la ruta encontrada (p. ej. `/usr/bin/gh`) en lugar de
+  asumir la ubicación.
 - Azure DevOps: la sesión es `az login` de cada persona; org por defecto
   `https://dev.azure.com/FlitDevOps` (`AZDO_ORG_URL`).
