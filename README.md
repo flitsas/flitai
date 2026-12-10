@@ -27,6 +27,19 @@ agentbus library clone git@github.com:flitsas/flitai.git
 3. Abre un pull request contra `main`.
 4. Tras el merge, cada persona ejecuta `agentbus library sync` en su máquina.
 
+## Contenido actual
+
+- **Agentes:** `orquestador` (dirige y decide cómo se implementa), `planificador`
+  (plan de trabajo y división en tareas), `frontend`, `backend`, `base-de-datos`,
+  `disenador-ui`, `seguridad`, `revisor`, `documentador`, `qa`, `devops`.
+- **Skills:** `flujo-desarrollo` (el proceso completo de idea a producción) y
+  `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de
+  un proyecto a partir de su negocio y arquitectura).
+- **Scripts:** `git-rama`, `git-limpia-ramas` (git), `gh-pr` (GitHub),
+  `az-item`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
+- **Reglas:** `flujo-equipo` (convenios mínimos del equipo).
+- **MCP:** `azure-devops`.
+
 ## Qué va en cada carpeta
 
 | Carpeta      | Contenido                                   | Cómo llega a cada cliente |

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# gh-pr "<título>" [cuerpo] — sube la rama actual y crea el pull request en
+# GitHub con el GitHub CLI.
+#
+# En algunas máquinas hay otro programa llamado "gh" antes en el PATH: este
+# script lo detecta y usa el GitHub CLI de verdad.
+set -euo pipefail
+
+uso() { echo 'Uso: gh-pr "<título>" [cuerpo]' >&2; exit 1; }
+[ $# -ge 1 ] || uso
+
+es_gh_cli() { "$1" --version 2>/dev/null | grep -q 'gh version'; }
+
+GH=""
+for candidato in gh /usr/bin/gh /usr/local/bin/gh /opt/homebrew/bin/gh; do
+  if command -v "$candidato" >/dev/null 2>&1 && es_gh_cli "$candidato"; then
+    GH=$candidato
+    break
+  fi
+done
+[ -n "$GH" ] || { echo "No encuentro el GitHub CLI (gh). Instálalo y haz 'gh auth login'." >&2; exit 1; }
+
+rama=$(git branch --show-current)
+[ -n "$rama" ] || { echo "No estás en ninguna rama (HEAD detached)." >&2; exit 1; }
+[ "$rama" != "main" ] && [ "$rama" != "master" ] || { echo "Estás en $rama: crea antes una rama de trabajo (git-rama)." >&2; exit 1; }
+
+titulo=$1
+cuerpo=${2:-}
+
+git push -u origin "$rama"
+"$GH" pr create --title "$titulo" --body "$cuerpo"

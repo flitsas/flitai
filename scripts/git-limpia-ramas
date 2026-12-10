@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# git-limpia-ramas [base] — borra las ramas locales ya fusionadas en la base
+# (por defecto main). Protege la base, develop y la rama actual. Hace
+# fetch --prune antes, para respetar lo que ya no existe en el remoto.
+set -euo pipefail
+
+base=${1:-main}
+actual=$(git branch --show-current)
+
+git fetch --prune
+
+fusionadas=$(git branch --merged "$base" --format='%(refname:short)' \
+  | grep -vx -e "$base" -e develop -e "$actual" || true)
+
+if [ -z "$fusionadas" ]; then
+  echo "Nada que limpiar: no hay ramas fusionadas en $base."
+  exit 0
+fi
+
+echo "Ramas fusionadas en $base que se borran:"
+echo "$fusionadas" | sed 's/^/  /'
+echo "$fusionadas" | xargs -r git branch -d
