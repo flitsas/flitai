@@ -7,25 +7,37 @@ cualquier proyecto. Lo gestiona [agentbus](https://github.com/flitsas/agentbus).
 
 ## Recibir los cambios del equipo
 
+No hay que hacer nada: la biblioteca **se actualiza sola**. Con agentbus v0.6.0,
+cada 4 horas, al abrir un cliente, trae los cambios del repo en segundo plano
+(`git pull --ff-only` y vuelve a enlazar), usando la sesión de `gh` de cada
+persona. Nunca mezcla ni descarta cambios locales: si algo impide el pull, no
+hace nada y lo indica en `agentbus doctor`. En una máquina nueva, el instalador
+la clona solo si la biblioteca local está vacía.
+
+Para recibir los cambios **ya**, sin esperar:
+
 ```bash
 agentbus library sync     # git pull + volver a enlazar en los clientes
-```
-
-Al abrir un cliente solo se vuelve a enlazar lo que ya tienes en local, **sin
-hacer pull**: para recibir los cambios del equipo hay que ejecutar `sync`.
-
-En una máquina nueva, la primera vez:
-
-```bash
-agentbus library clone git@github.com:flitsas/flitai.git
 ```
 
 ## Proponer cambios
 
 1. Crea una rama: `git checkout -b mi-cambio`
 2. Haz tus cambios y commit.
-3. Abre un pull request contra `main`.
-4. Tras el merge, cada persona ejecuta `agentbus library sync` en su máquina.
+3. Abre un pull request contra `main` (si `git push` te pide usuario y
+   contraseña, ejecuta una vez `gh auth setup-git`).
+4. Tras el merge, los cambios llegan solos al resto del equipo el mismo día.
+5. Al terminar, vuelve a `main`: mientras estés en tu rama, tus clientes usan
+   el contenido de esa rama.
+
+## Lo propio de cada proyecto: `.flitai/`
+
+La biblioteca es para lo que sirve en **cualquier** proyecto. Lo específico de
+uno (sus reglas de negocio, agentes de su dominio, comandos y skills propios)
+**no va aquí**: va en el repo del proyecto, en una carpeta `.flitai/` con el
+mismo formato (`skills/`, `agents/`, `commands/`, `rules/`). Se crea con
+`agentbus project init` y agentbus la enlaza en los clientes al abrirlos en el
+proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 
 ## Contenido actual
 
