@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# az-pr ["<título>"] — crea un pull request en Azure DevOps desde la rama
+# actual hacia main (o AZDO_TARGET). Detecta organización, proyecto y repo del
+# remoto git. Usa la sesión de `az login`: sin tokens.
+#
+#   az-pr "feat: login social"
+#
+# Variables: AZDO_ORG_URL, AZDO_TARGET (defecto main).
+set -euo pipefail
+
+ORG=${AZDO_ORG_URL:-https://dev.azure.com/FlitDevOps}
+target=${AZDO_TARGET:-main}
+
+rama=$(git branch --show-current)
+[ -n "$rama" ] || { echo "No estás en ninguna rama (HEAD detached)." >&2; exit 1; }
+[ "$rama" != "$target" ] || { echo "Estás en $target: crea antes una rama de trabajo (git-rama)." >&2; exit 1; }
+
+git push -u origin "$rama"
+
+args=(repos pr create --detect true --source-branch "$rama" --target-branch "$target" --org "$ORG" -o table)
+[ $# -ge 1 ] && args+=(--title "$1")
+
+az "${args[@]}"

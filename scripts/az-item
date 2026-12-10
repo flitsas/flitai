@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# az-item <tipo> "<título>" [descripción] — crea un work item en Azure DevOps
+# y muestra su URL. Usa la sesión de `az login` de cada persona: sin tokens.
+#
+#   az-item task "Revisar índices de facturas"
+#   az-item bug "Nulos en precios" "Pasos para reproducir..."
+#
+# Tipos habituales: task, bug, user-story, feature.
+# Variables: AZDO_ORG_URL (defecto https://dev.azure.com/FlitDevOps),
+#            AZDO_PROJECT (obligatoria si no se detecta del remoto).
+set -euo pipefail
+
+uso() { echo 'Uso: az-item <tipo> "<título>" [descripción]' >&2; exit 1; }
+[ $# -ge 2 ] || uso
+
+ORG=${AZDO_ORG_URL:-https://dev.azure.com/FlitDevOps}
+tipo=$1
+titulo=$2
+descripcion=${3:-}
+
+args=(boards work-item create --type "$tipo" --title "$titulo" --org "$ORG" --query id -o tsv)
+[ -n "$descripcion" ] && args+=(--description "$descripcion")
+if [ -n "${AZDO_PROJECT:-}" ]; then
+  args+=(--project "$AZDO_PROJECT")
+else
+  args+=(--detect true)
+fi
+
+id=$(az "${args[@]}") || { echo "Fallo al crear el work item. ¿Sesión de 'az login' activa? ¿Extensión azure-devops instalada ('az extension add -n azure-devops')?" >&2; exit 1; }
+
+proyecto=${AZDO_PROJECT:-<proyecto>}
+echo "Work item #$id creado:"
+echo "$ORG/$proyecto/_workitems/edit/$id"

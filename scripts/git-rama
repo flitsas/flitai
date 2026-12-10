@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# git-rama <nombre> [base] — crea una rama desde la base actualizada del remoto.
+#
+#   git-rama feature/login-social          → rama desde origin/main
+#   git-rama fix/nulos-en-precios develop  → rama desde origin/develop
+#
+# El nombre se normaliza a minúsculas con guiones. Base por defecto: main
+# (variable GIT_RAMA_BASE para cambiarla).
+set -euo pipefail
+
+uso() { echo 'Uso: git-rama <nombre> [base]' >&2; exit 1; }
+[ $# -ge 1 ] || uso
+
+nombre=$(echo "$1" | tr '[:upper:]' '[:lower:]' | tr ' _' '--' | tr -cd 'a-z0-9/_-')
+base=${2:-${GIT_RAMA_BASE:-main}}
+[ -n "$nombre" ] || uso
+
+git fetch origin "$base"
+git checkout -b "$nombre" "origin/$base"
+echo "Rama '$nombre' creada desde origin/$base"

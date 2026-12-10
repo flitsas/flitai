@@ -27,6 +27,22 @@ agentbus library clone git@github.com:flitsas/flitai.git
 3. Abre un pull request contra `main`.
 4. Tras el merge, cada persona ejecuta `agentbus library sync` en su máquina.
 
+## Contenido actual
+
+- **Agentes:** `michael` (orquestador: dirige y decide cómo se implementa),
+  `anna` (planificadora: plan de trabajo y división en tareas), `adiris`
+  (diseño UI), `jiwoon` (frontend), `danny` (backend), `albert` (base de
+  datos), `william` (seguridad), `adriana` (revisión de código), `max` (QA),
+  `otto` (documentación), `tarhos` (devops).
+- **Skills:** `flujo-desarrollo` (de la épica de Azure a producción:
+  develop → staging → release, con evidencias y estados del work item) y
+  `disenar-agentes-proyecto` (crea los agentes, reglas y comandos específicos de
+  un proyecto a partir de su negocio y arquitectura).
+- **Scripts:** `git-rama`, `git-limpia-ramas` (git), `gh-pr` (GitHub),
+  `az-item`, `az-estado`, `az-pr`, `az-build` (Azure DevOps, con `az login`).
+- **Reglas:** `flujo-equipo` (convenios mínimos del equipo).
+- **MCP:** `azure-devops`.
+
 ## Qué va en cada carpeta
 
 | Carpeta      | Contenido                                   | Cómo llega a cada cliente |
@@ -66,8 +82,8 @@ Subagentes en Markdown con frontmatter simple:
 
 ```markdown
 ---
-name: revisor
-description: Revisa cambios buscando bugs
+name: experto-facturacion
+description: Conoce el modelo de facturación del proyecto X
 tools: Read, Grep, Bash
 antigravity-tools: view_file, grep_search, run_command
 ---

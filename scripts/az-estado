@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# az-estado <id> <estado> [comentario] — cambia el estado de un work item de
+# Azure DevOps y opcionalmente deja un comentario. Usa `az login`: sin tokens.
+#
+#   az-estado 14782 Active
+#   az-estado 14782 Resolved "Evidencias adjuntas: build 234, capturas en el item"
+#
+# Los estados dependen del proceso del proyecto (p. ej. New, Active, Resolved,
+# Closed). Variables: AZDO_ORG_URL (defecto https://dev.azure.com/FlitDevOps).
+set -euo pipefail
+
+uso() { echo 'Uso: az-estado <id> <estado> [comentario]' >&2; exit 1; }
+[ $# -ge 2 ] || uso
+
+ORG=${AZDO_ORG_URL:-https://dev.azure.com/FlitDevOps}
+id=$1
+estado=$2
+comentario=${3:-}
+
+args=(boards work-item update --id "$id" --state "$estado" --org "$ORG"
+      --query "{id:id, estado:'fields.System.State'}" -o json)
+[ -n "$comentario" ] && args+=(--discussion "$comentario")
+
+az "${args[@]}"

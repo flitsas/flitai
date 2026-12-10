@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# az-build [N]       — lista las últimas N ejecuciones de pipelines del repo
+#                      actual (defecto 10), con estado y resultado.
+# az-build logs <id> — muestra el log de una ejecución concreta.
+#
+# Detecta organización, proyecto y repo del remoto git. Usa `az login`.
+# Variables: AZDO_ORG_URL (defecto https://dev.azure.com/FlitDevOps).
+set -euo pipefail
+
+ORG=${AZDO_ORG_URL:-https://dev.azure.com/FlitDevOps}
+
+if [ "${1:-}" = "logs" ]; then
+  [ $# -ge 2 ] || { echo 'Uso: az-build logs <id-ejecución>' >&2; exit 1; }
+  az pipelines runs show --id "$2" --detect true --org "$ORG" -o table
+  exit 0
+fi
+
+n=${1:-10}
+az pipelines runs list --detect true --org "$ORG" --top "$n" -o table
