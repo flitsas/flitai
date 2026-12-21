@@ -6,10 +6,11 @@ category: [planificacion]
 
 # Diseñar los agentes de un proyecto
 
-Los agentes de la biblioteca (`michael`, `jiwoon`, `danny`...) son
+Los agentes de la biblioteca (`michael`, `jiwoon`, `art`, `jason`...) son
 genéricos. Cada proyecto necesita además su propia capa: reglas de negocio que
 no se negocian, decisiones de arquitectura que ya se tomaron, y agentes con
-contexto de su dominio. Esta skill guía ese diseño.
+contexto de su dominio. Esta skill guía ese diseño. No dupliques en el
+proyecto un “frontend” (`jiwoon`) ni un “sistema de marca” (`art`).
 
 ## Fase 1 — Descubrimiento
 
@@ -121,8 +122,8 @@ Contexto del dominio que necesita: <reglas de negocio, módulos, vocabulario>.
 - **No muevas ni copies** configuraciones que la persona ya tenga en sus
   clientes sin preguntarle.
 - Los agentes de proyecto **complementan** a los de la biblioteca, no los
-  repiten: si escribes un agente genérico de "frontend" en un proyecto, algo va
-  mal (para eso ya está `jiwoon` en la biblioteca).
+  repiten: un "frontend" genérico ya es `jiwoon`; un custodio de marca genérico
+  ya es `art`.
 - Ningún secreto ni dato sensible en ningún archivo generado.
 - Revisa esta configuración cuando el proyecto cambie de arquitectura o de
   reglas de negocio: una regla obsoleta es peor que ninguna.
