@@ -12,7 +12,7 @@ Esta skill lleva una necesidad de producto a una propuesta visual concreta y rev
 
 1. Lee las instrucciones del repo (`AGENTS.md`, `CLAUDE.md`) y comprende quién usa la interfaz, qué intenta hacer y qué estados del flujo importan.
 2. Revisa pantallas, componentes, tokens, tipografías, colores, iconos, recursos y convenciones actuales. Conserva lo que funciona y detecta inconsistencias reales.
-3. Identifica la marca del proyecto. Si no hay sistema visual, plantea una dirección visual breve y diferenciada a partir del producto y su audiencia; no rellenes el vacío con una plantilla SaaS genérica ni con los valores de FLIT.
+3. Identifica la marca del proyecto. Si hay sistema de `art`, úsalo. Si no hay, plantea una dirección visual breve de *producto* (no un rebrand ni los valores de FLIT) o pide a `art` el sistema. No rellenes el vacío con una plantilla SaaS genérica.
 4. Si una decisión de producto cambia sustancialmente la interacción o la identidad, presenta opciones concretas y pide que la persona decida antes de construir la maqueta.
 
 ## 2. Elegir y crear el artefacto

@@ -35,7 +35,10 @@ Agentes: `michael` dirige, `anna` escribe el plan.
    o permisos hacen falta.
 3. **Diseño previo con artefacto**: si hay una pantalla nueva o un rediseño
    sustancial, `adiris` activa `diseno-interfaces` y produce un artefacto visual
-   que la persona aprueba antes de implementar. En Claude usa Claude Design.
+   que la persona aprueba antes de implementar. Si hace falta el sistema de
+   marca y `art` está activo, Adiris lo consume; no abras un rebrand ni
+   encargues un cartel (`jason`) dentro de esta épica salvo que el work item
+   lo pida. En Claude usa Claude Design.
    En Codex, Cursor u otro cliente, ofrece una sola vez continuar en una sesión
    Claude o crear una maqueta HTML local con Playwright. Si elige Claude, usa
    agentbus para pasar el contexto si está disponible; de lo contrario entrega
