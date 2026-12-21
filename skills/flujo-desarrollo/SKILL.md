@@ -1,6 +1,8 @@
 ---
 name: flujo-desarrollo
 description: Flujo del equipo para llevar una épica de Azure DevOps a producción. Activar el work item, planificar con análisis y maqueta, implementar, PR a develop, evidencias y Resolved, promoción a QA (staging) y a producción (release). Úsala al arrancar una épica o funcionalidad para saber qué fase sigue, qué agente interviene y qué falta para cerrar.
+category: [planificacion, desarrollo]
+next: [michael, anna]
 ---
 
 # Flujo de desarrollo del equipo
@@ -9,6 +11,12 @@ Un desarrollo nace como **épica (o work item) en Azure DevOps** asignada a una
 persona, viaja por tres ramas — `develop` → `staging` → `release` — y termina
 en producción. Esta es la ruta completa; si una fase no aporta a un cambio
 pequeño, se salta, pero las evidencias y los estados de Azure no se negocian.
+
+Los agentes que se nombran aquí son los habituales, no un requisito: cada
+persona elige los suyos (`agentbus library list` muestra cuáles están activos).
+Trabaja con los que haya. Si una fase necesita un rol que no está, dilo y
+ofrece activarlo (`agentbus library add <nombre>`) o que lo cubra el agente
+principal; no actives a nadie sin preguntar.
 
 ## 0. Inicio — activar el trabajo en Azure
 

@@ -1,6 +1,7 @@
 ---
 name: diseno-interfaces
 description: Define, prototipa y revisa interfaces visuales con una dirección propia, coherente con la marca del proyecto y lista para implementar. Úsala al crear o rediseñar una pantalla, componente o flujo de interfaz; se activa antes de producir una maqueta.
+category: [diseno, desarrollo]
 ---
 
 # Diseño de interfaces
