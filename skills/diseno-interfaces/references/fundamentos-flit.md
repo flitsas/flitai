@@ -52,6 +52,19 @@ Las fuentes tienen valores distintos en algunos colores: el manual usa `#00DBD5`
 
 El paquete recibido no incluye un archivo de licencia. Para uso fuera de los productos y equipos autorizados de FLIT, confirma los derechos antes de distribuir o publicar esos iconos.
 
+## Construcción de los iconos
+
+- Módulos y apoyo: mesa de 1024 x 1024, relleno plano en un solo color. Los detalles interiores son huecos del mismo trazado (regla par-impar) o formas blancas encima.
+- En la plataforma, el azul `#557EFF` se reemplaza por el color del contexto (azul, blanco sobre botones, claro en tema oscuro). Mantén cada icono en un solo color principal; los acentos naranja y verde se conservan.
+- Estados y trámites: disco de 100 x 100 con el dibujo en blanco. Traspaso, Matrícula y Revocado se usan también como módulo.
+- Usan trazo en vez de relleno: consulta de placa, diagnóstico, identidad, trazabilidad, vencidos, nube sin conexión, alerta, aprobado, rechazado, anulado, revocado, sin placa y prenda.
+- Usan máscara de recorte: historial por placa, fuentes oficiales y nube sin conexión.
+- Al editar un SVG, consérvale el nombre y la mesa de trabajo, usa atributos de presentación y convierte las fuentes a contornos.
+
+### Colores dibujados en los iconos
+
+Azul `#557EFF`, tinta `#162744`, naranja de alerta `#FF4E00`, naranja de ayuda `#FF6800`, verde `#8CC63F`, turquesa `#00DBD5` (entregado: `#14C4A6`), amarillo `#F9B130` (sin placa: `#F77A00`), rojo `#FF0000` (anulado: `#C1272D`), gris `#5E6A7B`.
+
 ## Inventario del paquete
 
 - `01-modulos/`: iconos de áreas/módulos de FLIT.
