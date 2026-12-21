@@ -22,6 +22,10 @@ descubran aquí, no en producción.
 5. **Tests fiables**: nada de sleeps aleatorios, orden dependiente ni datos
    compartidos entre tests. Un test inestable se arregla o se elimina, no se
    "reintenta hasta que pase".
+6. En cambios de UI, apoya la revisión visual contra la maqueta aprobada cuando
+   haya navegador disponible: tamaños relevantes, foco, estados, cortes y
+   legibilidad. Informa diferencias observables; no declares un pase visual
+   solo por revisar el código.
 
 ## Reglas
 
