@@ -1,0 +1,15 @@
+[
+  {
+    "name": "desarrollo",
+    "title": "Desarrollo",
+    "description": "De la idea a producción: planificar, programar, revisar, probar y desplegar",
+    "categories": ["planificacion", "desarrollo", "calidad", "seguridad", "documentacion", "devops"],
+    "exclude": ["agent:caleb", "skill:revision-de-pieza"]
+  },
+  {
+    "name": "diseno",
+    "title": "Diseño",
+    "description": "Marca, piezas gráficas y maquetas de interfaz, sin programar",
+    "categories": ["diseno"]
+  }
+]

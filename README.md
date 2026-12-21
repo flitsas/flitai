@@ -22,13 +22,30 @@ agentbus library sync     # git pull + volver a enlazar en los clientes
 
 ## Elegir qué usas tú
 
-Por defecto tienes todo. Si prefieres solo una parte, elígela por categoría, por
-nombre o combinando ambas (requiere una versión de agentbus con `library select`):
+Por defecto tienes todo. Si prefieres solo una parte, abre el menú (agentbus
+v0.8.0 o posterior), elige para qué la usas y ajusta la lista con las flechas y
+la barra espaciadora; Enter guarda:
+
+```bash
+agentbus library select
+```
+
+| Preselección | Incluye |
+|---|---|
+| Todo | Toda la biblioteca |
+| Desarrollo | Planificar, programar, revisar, probar, documentar y desplegar, con las maquetas de interfaz |
+| Diseño | Marca, piezas gráficas y maquetas de interfaz, sin agentes que programan |
+
+Las preselecciones se definen en `presets.json`: por categorías (`categories`),
+más elementos sueltos (`include`), menos los que sobren (`exclude`). Para añadir
+otra, abre un pull request.
+
+También puedes elegir sin menú:
 
 ```bash
 agentbus library list                          # qué hay y qué tienes activo
-agentbus library select                        # menú para marcar y desmarcar
-agentbus library select desarrollo anna        # solo desarrollo, y además anna
+agentbus library select --preset diseno        # una preselección
+agentbus library select desarrollo anna        # solo la categoría desarrollo, y además anna
 agentbus library select desarrollo --except albert
 agentbus library deps adiris                   # de quién depende y quién depende de ella
 agentbus library add adiris --flow             # adiris y el resto de su flujo
