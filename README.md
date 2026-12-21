@@ -63,6 +63,7 @@ proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 |---|---|
 | `flujo-desarrollo` | De la épica de Azure a producción: develop → staging → release, con evidencias y estados del work item |
 | `disenar-agentes-proyecto` | Crea los agentes, reglas, comandos y skills específicos de un proyecto (en `.flitai/`) a partir de su negocio y arquitectura |
+| `diseno-interfaces` | Diseña interfaces con personalidad según la marca de cada proyecto, prepara maquetas revisables y guía su validación visual |
 
 ### Scripts
 

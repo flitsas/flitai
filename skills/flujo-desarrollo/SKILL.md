@@ -25,9 +25,15 @@ Agentes: `michael` dirige, `anna` escribe el plan.
    de aceptación hay que cubrir (todos), qué supuestos hay que validar.
 2. **Análisis de riesgos**: qué puede romperse, qué dependencias hay, qué datos
    o permisos hacen falta.
-3. **Diseño previo con artefacto**: si hay UI, `adiris` produce primero
-   una **maqueta o artefacto visual** (wireframe, HTML estático) que se valida
-   antes de implementar. Si hay datos, `albert` propone el modelo.
+3. **Diseño previo con artefacto**: si hay una pantalla nueva o un rediseño
+   sustancial, `adiris` activa `diseno-interfaces` y produce un artefacto visual
+   que la persona aprueba antes de implementar. En Claude usa Claude Design.
+   En Codex, Cursor u otro cliente, ofrece una sola vez continuar en una sesión
+   Claude o crear una maqueta HTML local con Playwright. Si elige Claude, usa
+   agentbus para pasar el contexto si está disponible; de lo contrario entrega
+   un handoff listo para copiar y espera el cambio de sesión. Si elige local,
+   el HTML se mantiene aislado del código de producción. Para cambios menores,
+   basta una especificación breve. Si hay datos, `albert` propone el modelo.
 4. **Reunir a los agentes y ponerse de acuerdo**: el `michael` contrasta el
    plan con los agentes que implementarán (frontend/backend/base-de-datos) y
    cierra una única versión: contratos de API, tareas, orden y responsables.
@@ -86,7 +92,9 @@ Agentes: `danny`, `jiwoon`, `albert` (según toque).
 ## Definición de hecho (DoD)
 
 - [ ] Criterios de aceptación de la épica cubiertos.
-- [ ] Plan aprobado, con riesgos y maqueta/artefacto si había diseño.
+- [ ] Plan aprobado, con riesgos y maqueta/artefacto aprobado para UI sustancial.
+- [ ] La UI implementada se revisó visualmente contra el artefacto en tamaños
+      relevantes, o se documentó que el navegador no estaba disponible.
 - [ ] Tests nuevos verdes y suite completa pasando.
 - [ ] PR a `develop` mergeado con revisión sin bloqueantes.
 - [ ] Evidencias adjuntas en Azure y work item en Resolved.
