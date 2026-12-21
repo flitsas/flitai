@@ -1,6 +1,7 @@
 ---
 name: disenar-agentes-proyecto
 description: Diseña los agentes, skills, comandos y reglas específicos de un proyecto, partiendo de sus reglas de negocio, arquitectura y funcionalidad. Úsala al arrancar un proyecto de cero, al incorporarte a uno existente que aún no tiene esta configuración, o cuando el proyecto cambie lo suficiente como para revisarla.
+category: [planificacion]
 ---
 
 # Diseñar los agentes de un proyecto

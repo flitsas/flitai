@@ -20,6 +20,27 @@ Para recibir los cambios **ya**, sin esperar:
 agentbus library sync     # git pull + volver a enlazar en los clientes
 ```
 
+## Elegir qué usas tú
+
+Por defecto tienes todo. Si prefieres solo una parte, elígela por categoría, por
+nombre o combinando ambas (requiere una versión de agentbus con `library select`):
+
+```bash
+agentbus library list                          # qué hay y qué tienes activo
+agentbus library select                        # menú para marcar y desmarcar
+agentbus library select desarrollo anna        # solo desarrollo, y además anna
+agentbus library select desarrollo --except albert
+agentbus library deps adiris                   # de quién depende y quién depende de ella
+agentbus library add adiris --flow             # adiris y el resto de su flujo
+agentbus library remove tarhos
+agentbus library select --all                  # volver a tenerlo todo
+```
+
+Es tu elección, en tu máquina: se guarda en `~/.agentbus/config.json` y no
+cambia este repo ni lo que usan los demás. Al elegir, agentbus avisa de lo que
+falta para completar el flujo (por ejemplo, `adiris` sin `jiwoon`), pero no te
+obliga a añadirlo. Los scripts y los servidores MCP no se eligen: van siempre.
+
 ## Proponer cambios
 
 1. Crea una rama: `git checkout -b mi-cambio`
@@ -122,6 +143,38 @@ La skill puede llevar scripts y material de referencia en su misma carpeta
 > **Nota:** `skills/agentbus/` la gestiona el propio agentbus (la escribe y la
 > sobrescribe al actualizar) y está en `.gitignore`: no la subas ni la edites.
 
+### Categorías y dependencias
+
+Agentes, skills, comandos y reglas admiten tres campos opcionales en el
+frontmatter:
+
+```markdown
+---
+name: adiris
+description: ...
+category: [diseno, desarrollo]
+needs: [diseno-interfaces]
+next: [jiwoon]
+---
+```
+
+| Campo | Para qué |
+|---|---|
+| `category` | Una o varias categorías, para elegir por grupos. Las actuales: `planificacion`, `diseno`, `desarrollo`, `calidad`, `seguridad`, `documentacion`, `devops`. Sin categoría, solo se puede elegir por nombre |
+| `needs` | Lo imprescindible para que haga **su propio** trabajo. Si falta, agentbus avisa |
+| `next` | A quién entrega su trabajo. Si falta, agentbus ofrece completar el flujo |
+
+- Escribe cada relación **una sola vez**: con `next: [jiwoon]` en `adiris`,
+  `jiwoon` ya muestra que recibe de `adiris`.
+- No pongas a `michael` en el `next` de nadie: dirige, no recibe entregas.
+- La identidad es `name`, no la ruta. Puedes agrupar archivos en subcarpetas:
+  agentbus los publica planos, porque no todos los clientes las recorren. Los
+  nombres no se pueden repetir dentro de un mismo tipo.
+- Cualquiera puede tenerlo todo activo a la vez, así que dos agentes no deben
+  activarse con lo mismo: la diferencia va en la `description`, no en la
+  categoría.
+- Si dos tipos comparten nombre, concreta en `needs` y `next`: `skill:nombre`.
+
 ### agents/ — `<nombre>.md`
 
 Subagentes en Markdown con frontmatter simple:
@@ -140,6 +193,7 @@ Instrucciones del agente...
 - `name` y `description` son obligatorios.
 - `tools` usa los nombres de Claude (`Read`, `Grep`, `Bash`...); agentbus los
   traduce al formato de cada cliente.
+- `category`, `needs` y `next` son opcionales (ver "Categorías y dependencias").
 - `antigravity-tools` es opcional: fija la lista exacta de herramientas para
   Antigravity si la traducción automática no vale.
 

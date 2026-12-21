@@ -1,3 +1,7 @@
+---
+category: [planificacion, diseno, desarrollo, calidad, seguridad, documentacion, devops]
+---
+
 # Flujo del equipo (biblioteca flitAi)
 
 - El trabajo nace como work item en Azure DevOps: se **activa** al empezar
