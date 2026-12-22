@@ -107,11 +107,15 @@ Lee `references/modelos.md`. **No** llames APIs de ranking. Si `generated_at`
 tiene más de 7 días, **ofrece** `actualizar-catalogo-modelos`. Capa local
 opcional: `~/.agentbus/modelos-locales.md`.
 
-| Esfuerzo | Cuándo |
-|---|---|
-| high | plan de épica, arquitectura, bug sin causa, seguridad, review serio |
-| medium | implementar con plan y archivos acotados |
-| low | aplicar un plan cerrado, docs, chore, avisos, seguimiento QA |
+**No sugieras Max/xHigh por defecto.** El catálogo ya elige el mejor modelo
+*dentro de un tope de coste* (High o Medium). Max solo si la persona lo pide
+o la tarea se atascó con el modelo medio.
+
+| Esfuerzo | Cuándo | Tope Arena |
+|---|---|---|
+| high | plan de épica, arquitectura, bug sin causa, seguridad, review | High, no Max |
+| medium | implementar con plan y archivos acotados; orquestar | High o Medium |
+| low | docs, chore, avisos, seguimiento QA | Medium / Flash |
 
 ## 5. Grafo agentbus
 
