@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-22",
-  "generated_at_utc": "2026-12-22T20:12:11Z",
+  "generated_at_utc": "2026-12-22T21:10:31Z",
   "dataset": "lmarena-ai/leaderboard-dataset",
   "source": "https://datasets-server.huggingface.co/rows",
   "errors": [],
@@ -11,56 +11,632 @@
         "model": "Claude Fable 5.2 (Max)",
         "organization": "anthropic",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 2,
         "model": "GPT-6.3 Astra (Max)",
         "organization": "openai",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 3,
         "model": "Claude Opus 5.5 (Max)",
         "organization": "anthropic",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 4,
         "model": "Gemini 4 Neon (xHigh)",
         "organization": "google",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "xhigh"
       },
       {
         "rank": 5,
         "model": "Gemini 4 Carbon (High)",
         "organization": "google",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "high"
       },
       {
         "rank": 6,
         "model": "GPT-6.3 Astra (Medium)",
         "organization": "openai",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "medium"
       },
       {
         "rank": 7,
         "model": "Claude Sonnet 5.5 (Max)",
         "organization": "anthropic",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 8,
         "model": "Claude Opus 5.5 (High)",
         "organization": "anthropic",
         "score": null,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 9,
+        "model": "Gemini Helium (xHigh)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 10,
+        "model": "Gemini 4 Hydrogen (xHigh)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 11,
+        "model": "GPT-6 Astra (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 12,
+        "model": "Claude Fable 5.1 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 13,
+        "model": "GPT-6.2 Astra (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 14,
+        "model": "Kimi K3.2 Flash (Max)",
+        "organization": "moonshot",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 15,
+        "model": "GPT-6.1 Terra (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 16,
+        "model": "GPT-6.1 Sol (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 17,
+        "model": "Claude Sonnet 5.5 (High)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 18,
+        "model": "Gemini 4 Argon (High)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 19,
+        "model": "GPT-6.2 Sol (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 20,
+        "model": "MiniMax-M4",
+        "organization": "minimax",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 21,
+        "model": "GPT-6.1 Sol (Medium)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "medium"
+      },
+      {
+        "rank": 22,
+        "model": "Claude Opus 5 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 23,
+        "model": "Claude Fable 5 (High)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 24,
+        "model": "GPT-6 Sol (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 25,
+        "model": "Qwen4-Max (xHigh)",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 26,
+        "model": "GPT-6.1 Terra (Medium)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "medium"
+      },
+      {
+        "rank": 27,
+        "model": "Kimi K3.1 Pro (Max)",
+        "organization": "moonshot",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 28,
+        "model": "Mistral 5 Flash (max)",
+        "organization": "mistral",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 29,
+        "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+        "organization": "deepseek",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 30,
+        "model": "Hy4",
+        "organization": "tencent",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 31,
+        "model": "GPT-5.6 Sol (xHigh)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 32,
+        "model": "GLM-5.4 (Max)",
+        "organization": "zai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 33,
+        "model": "Muse Wonder (Max)",
+        "organization": "meta",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 34,
+        "model": "Muse Spark 1.3 (Max)",
+        "organization": "meta",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 35,
+        "model": "Claude Haiku 5.5 (High)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 36,
+        "model": "MiMo-V2.6-Pro",
+        "organization": "xiaomi",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 37,
+        "model": "Gemini 3.8 Flash (High)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 38,
+        "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+        "organization": "deepseek",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 39,
+        "model": "Inkling 2 Small",
+        "organization": "thinky",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 40,
+        "model": "Muse Ember 1.0 (Max)",
+        "organization": "meta",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 41,
+        "model": "Claude Sonnet 5 (High)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 42,
+        "model": "Grok 4.7 (xHigh)",
+        "organization": "xai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 43,
+        "model": "Qwen3.8-Max",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 44,
+        "model": "Muse Ember 1.1 (Max)",
+        "organization": "meta",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 45,
+        "model": "Kimi K3 (Max)",
+        "organization": "moonshot",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 46,
+        "model": "GLM-5.3 (Max)",
+        "organization": "zai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 47,
+        "model": "MiMo-V2.6-Flash",
+        "organization": "xiaomi",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 48,
+        "model": "GPT-6 Luna (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 49,
+        "model": "Qwen4-35B-A3B",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 50,
+        "model": "Ergo",
+        "organization": "amazon",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 51,
+        "model": "Mistral 5 Nano (max)",
+        "organization": "mistral",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 52,
+        "model": "GLM-5.2 (Max)",
+        "organization": "zai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 53,
+        "model": "Grok 4.6 (xHigh)",
+        "organization": "xai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 54,
+        "model": "GPT-5.6 Terra (xHigh)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 55,
+        "model": "GLM-5.3-Flash",
+        "organization": "zai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 56,
+        "model": "Hy4 Flash",
+        "organization": "tencent",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 57,
+        "model": "Qwen3.8-Flash-Next",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 58,
+        "model": "Gemini 3.7 Flash (High)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 59,
+        "model": "GPT-6 Luna (Medium)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "medium"
+      },
+      {
+        "rank": 60,
+        "model": "Step 5 Preview",
+        "organization": "stepfun",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 61,
+        "model": "MiniMax-M3.1-Flash",
+        "organization": "minimax",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 62,
+        "model": "Qwen3.8-27B",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 63,
+        "model": "Mistral Large 4",
+        "organization": "mistral",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 64,
+        "model": "GPT-6 Luna (Low)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "low"
+      },
+      {
+        "rank": 65,
+        "model": "Inkling 2 Mini",
+        "organization": "thinky",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 66,
+        "model": "Gemini 3.1 Pro Preview",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 67,
+        "model": "Hy3",
+        "organization": "tencent",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 68,
+        "model": "Muse Spark 1.2 (xHigh)",
+        "organization": "meta",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 69,
+        "model": "Qwen3.7-Max",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 70,
+        "model": "Qwen3.7-Plus",
+        "organization": "alibaba",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 71,
+        "model": "Beam 1.0 501B A23B",
+        "organization": "reflection",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 72,
+        "model": "MiniMax-M3",
+        "organization": "minimax",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 73,
+        "model": "Spark-X2.6",
+        "organization": "synlan",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 74,
+        "model": "Mistral Medium 3.5",
+        "organization": "mistral",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 75,
+        "model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+        "organization": "nvidia",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 76,
+        "model": "Nemotron 3 Ultra",
+        "organization": "nvidia",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 77,
+        "model": "Solar Pro 4",
+        "organization": "upstage",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 78,
+        "model": "Inkling",
+        "organization": "thinky",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 79,
+        "model": "Inkling-Small",
+        "organization": "thinky",
+        "score": null,
+        "published": "2026-12-21",
+        "tier": null
       }
     ],
     "text_style_control": [
@@ -69,56 +645,640 @@
         "model": "GPT-6.3 Astra (Max)",
         "organization": "openai",
         "score": 1551.5404968490843,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "max"
       },
       {
         "rank": 2,
         "model": "Gemini 4 Carbon (High)",
         "organization": "google",
         "score": 1528.3065701988717,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "high"
       },
       {
         "rank": 3,
         "model": "Gemini 4 Argon (High)",
         "organization": "google",
         "score": 1523.0230609829914,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "high"
       },
       {
         "rank": 4,
         "model": "Gemini 4 Neon (xHigh)",
         "organization": "google",
         "score": 1514.028857164889,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "xhigh"
       },
       {
         "rank": 5,
         "model": "Muse Wonder (Max)",
         "organization": "meta",
         "score": 1513.8151172197722,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "max"
       },
       {
         "rank": 6,
         "model": "Claude Fable 5.2 (Max)",
         "organization": "anthropic",
         "score": 1505.922259243448,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "max"
       },
       {
         "rank": 7,
         "model": "Claude Fable 5 (High)",
         "organization": "anthropic",
         "score": 1504.1048194316468,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "high"
       },
       {
         "rank": 8,
         "model": "Claude Opus 5.5 (High)",
         "organization": "anthropic",
         "score": 1503.3763181987533,
-        "published": "2026-12-20"
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 9,
+        "model": "Claude Opus 4.6 (High)",
+        "organization": "anthropic",
+        "score": 1502.739781809585,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 10,
+        "model": "Claude Fable 5.1 (Max)",
+        "organization": "anthropic",
+        "score": 1501.3361769876187,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 11,
+        "model": "Claude Opus 4.7 (High)",
+        "organization": "anthropic",
+        "score": 1501.3215818728004,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 12,
+        "model": "Muse Spark 1.3 (Max)",
+        "organization": "meta",
+        "score": 1497.7611019753808,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 13,
+        "model": "Gemini 3.8 Flash (High)",
+        "organization": "google",
+        "score": 1497.0178078044241,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 14,
+        "model": "Gemini Helium (xHigh)",
+        "organization": "google",
+        "score": 1496.6076828103523,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 15,
+        "model": "Claude Opus 4.6",
+        "organization": "anthropic",
+        "score": 1496.284806444939,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 16,
+        "model": "Gemini 4 Hydrogen (xHigh)",
+        "organization": "google",
+        "score": 1495.10848272559,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 17,
+        "model": "Claude Opus 4.7",
+        "organization": "anthropic",
+        "score": 1494.106133866032,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 18,
+        "model": "Muse Spark 1.2 (xHigh)",
+        "organization": "meta",
+        "score": 1493.4265558635611,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 19,
+        "model": "Muse Spark 1.1",
+        "organization": "meta",
+        "score": 1491.4827484172633,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 20,
+        "model": "Gemini 3.7 Flash (High)",
+        "organization": "google",
+        "score": 1490.2658953699834,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 21,
+        "model": "Claude Opus 5 (High)",
+        "organization": "anthropic",
+        "score": 1489.687107076954,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 22,
+        "model": "Muse Spark",
+        "organization": "meta",
+        "score": 1489.6797170863515,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 23,
+        "model": "Claude Opus 5 (Max)",
+        "organization": "anthropic",
+        "score": 1488.6483105973416,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 24,
+        "model": "Kimi K3 (Max)",
+        "organization": "moonshot",
+        "score": 1487.4565627082684,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 25,
+        "model": "Gemini 3.1 Pro Preview",
+        "organization": "google",
+        "score": 1487.0493663082098,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 26,
+        "model": "Gemini 3 Pro",
+        "organization": "google",
+        "score": 1485.691248343543,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 27,
+        "model": "GPT-5.6 Sol (xHigh)",
+        "organization": "openai",
+        "score": 1485.2860521956068,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 28,
+        "model": "Kimi K3.1 Pro (Max)",
+        "organization": "moonshot",
+        "score": 1484.8153243909078,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 29,
+        "model": "Qwen3.8-Max",
+        "organization": "alibaba",
+        "score": 1484.058747351552,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 30,
+        "model": "GLM-5.3 (Max)",
+        "organization": "zai",
+        "score": 1482.6991615199731,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 31,
+        "model": "Gemini 3.6 Flash (High)",
+        "organization": "google",
+        "score": 1482.4612218697566,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 32,
+        "model": "GPT-6.1 Sol (Max)",
+        "organization": "openai",
+        "score": 1482.0662159994245,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 33,
+        "model": "Claude Opus 4.8 (High)",
+        "organization": "anthropic",
+        "score": 1482.054245547777,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 34,
+        "model": "GPT-5.5 (High)",
+        "organization": "openai",
+        "score": 1481.4494682037334,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 35,
+        "model": "MiMo-V2.6-Pro",
+        "organization": "xiaomi",
+        "score": 1480.5177416316778,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 36,
+        "model": "Gemini 3.5 Flash (High)",
+        "organization": "google",
+        "score": 1478.4132830369063,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 37,
+        "model": "GPT-6 Astra (Max)",
+        "organization": "openai",
+        "score": 1477.7117035159163,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 38,
+        "model": "GPT-5.5",
+        "organization": "openai",
+        "score": 1476.1305875927223,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 39,
+        "model": "Gemini 3.5 Flash (Medium)",
+        "organization": "google",
+        "score": 1476.0484576610193,
+        "published": "2026-12-20",
+        "tier": "medium"
+      },
+      {
+        "rank": 40,
+        "model": "Muse Ember 1.0 (Max)",
+        "organization": "meta",
+        "score": 1475.8255163752278,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 41,
+        "model": "GPT-6.1 Terra (Max)",
+        "organization": "openai",
+        "score": 1475.4877107340417,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 42,
+        "model": "GLM-5.2 (Max)",
+        "organization": "zai",
+        "score": 1475.311989782164,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 43,
+        "model": "GPT-5.2 Chat (20260210)",
+        "organization": "openai",
+        "score": 1475.2451626932934,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 44,
+        "model": "Grok 4.20 Beta 1",
+        "organization": "xai",
+        "score": 1474.9961933309346,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 45,
+        "model": "GPT-5.4 (High)",
+        "organization": "openai",
+        "score": 1474.9363677669671,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 46,
+        "model": "GLM-5.3-Flash",
+        "organization": "zai",
+        "score": 1474.0960061174246,
+        "published": "2026-12-20",
+        "tier": "flash"
+      },
+      {
+        "rank": 47,
+        "model": "Claude Opus 4.8",
+        "organization": "anthropic",
+        "score": 1473.7369624274238,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 48,
+        "model": "Qwen3.7-Max-Preview",
+        "organization": "alibaba",
+        "score": 1473.5553276447013,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 49,
+        "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+        "organization": "anthropic",
+        "score": 1473.5193450360316,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 50,
+        "model": "Claude Sonnet 5.5 (xHigh)",
+        "organization": "anthropic",
+        "score": 1473.4859779302797,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 51,
+        "model": "GPT-5.5 Instant",
+        "organization": "openai",
+        "score": 1473.4146951062312,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 52,
+        "model": "Gemini 3 Flash",
+        "organization": "google",
+        "score": 1473.0976717988915,
+        "published": "2026-12-20",
+        "tier": "flash"
+      },
+      {
+        "rank": 53,
+        "model": "Grok 4.20 Beta (Reasoning, 0309)",
+        "organization": "xai",
+        "score": 1472.285603454999,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 54,
+        "model": "Claude Sonnet 4.6",
+        "organization": "anthropic",
+        "score": 1472.084632628178,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 55,
+        "model": "Grok 4.20 Multi-Agent Beta (0309)",
+        "organization": "xai",
+        "score": 1471.422494872309,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 56,
+        "model": "Claude Opus 4.5 (20251101)",
+        "organization": "anthropic",
+        "score": 1469.4655935390797,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 57,
+        "model": "GPT-5.6 Terra (xHigh)",
+        "organization": "openai",
+        "score": 1468.2869441689563,
+        "published": "2026-12-20",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 58,
+        "model": "ERNIE 5.1",
+        "organization": "baidu",
+        "score": 1467.118186543083,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 59,
+        "model": "MiMo-V2.5-Pro",
+        "organization": "xiaomi",
+        "score": 1466.1982159044846,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 60,
+        "model": "GPT-6.2 Sol (Max)",
+        "organization": "openai",
+        "score": 1466.0244498939087,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 61,
+        "model": "Grok 4.1 (Thinking)",
+        "organization": "xai",
+        "score": 1465.468675254855,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 62,
+        "model": "Grok 4.5",
+        "organization": "xai",
+        "score": 1465.4412769144305,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 63,
+        "model": "Qwen3.5-Max-Preview",
+        "organization": "alibaba",
+        "score": 1465.2289421662254,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 64,
+        "model": "GLM-5.1",
+        "organization": "zai",
+        "score": 1465.099142573582,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 65,
+        "model": "GPT-5.4",
+        "organization": "openai",
+        "score": 1464.980971081788,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 66,
+        "model": "DeepSeek-V4-Pro (High, 20260813)",
+        "organization": "deepseek",
+        "score": 1463.8425236538696,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 67,
+        "model": "Kimi K2.6",
+        "organization": "moonshot",
+        "score": 1461.5814825262996,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 68,
+        "model": "Claude Sonnet 5 (High)",
+        "organization": "anthropic",
+        "score": 1460.9652580644542,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 69,
+        "model": "Qwen3.6-Max-Preview",
+        "organization": "alibaba",
+        "score": 1459.915361611124,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 70,
+        "model": "GPT-6 Sol (Max)",
+        "organization": "openai",
+        "score": 1459.8182340860308,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 71,
+        "model": "Grok 4.1",
+        "organization": "xai",
+        "score": 1459.3577189091811,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 72,
+        "model": "GPT-6.2 Astra (Max)",
+        "organization": "openai",
+        "score": 1458.9997571140761,
+        "published": "2026-12-20",
+        "tier": "max"
+      },
+      {
+        "rank": 73,
+        "model": "MiniMax-M4",
+        "organization": "minimax",
+        "score": 1458.5577965088873,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 74,
+        "model": "DeepSeek-V4-Pro",
+        "organization": "deepseek",
+        "score": 1458.546950183109,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 75,
+        "model": "Gemini 3 Flash (Minimal)",
+        "organization": "google",
+        "score": 1458.2969049472067,
+        "published": "2026-12-20",
+        "tier": "flash"
+      },
+      {
+        "rank": 76,
+        "model": "GLM-5",
+        "organization": "zai",
+        "score": 1457.4113439117586,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 77,
+        "model": "Dola Seed 2.0 Pro",
+        "organization": "bytedance",
+        "score": 1456.9383400139336,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 78,
+        "model": "Hy3",
+        "organization": "tencent",
+        "score": 1456.695590961178,
+        "published": "2026-12-20",
+        "tier": null
+      },
+      {
+        "rank": 79,
+        "model": "Grok 4.6 (High)",
+        "organization": "xai",
+        "score": 1456.6474001723868,
+        "published": "2026-12-20",
+        "tier": "high"
+      },
+      {
+        "rank": 80,
+        "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+        "organization": "anthropic",
+        "score": 1455.9101942362868,
+        "published": "2026-12-20",
+        "tier": null
       }
     ],
     "webdev": [
@@ -127,56 +1287,640 @@
         "model": "GPT-6.3 Astra (Max)",
         "organization": "openai",
         "score": 1939.4544139714376,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 2,
         "model": "Claude Opus 5.5 (Max)",
         "organization": "anthropic",
         "score": 1819.8377505675621,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 3,
         "model": "Claude Fable 5.2 (xHigh)",
         "organization": "anthropic",
         "score": 1817.2188773787552,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "xhigh"
       },
       {
         "rank": 4,
         "model": "GPT-6.2 Astra (Max)",
         "organization": "openai",
         "score": 1780.198355122422,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 5,
         "model": "Kimi K3.2 Flash (Max)",
         "organization": "moonshot",
         "score": 1775.8104231797734,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 6,
         "model": "Claude Sonnet 5.5 (xHigh)",
         "organization": "anthropic",
         "score": 1771.2960801777858,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "xhigh"
       },
       {
         "rank": 7,
         "model": "GPT-6 Astra (Max)",
         "organization": "openai",
         "score": 1766.3970925360622,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "max"
       },
       {
         "rank": 8,
         "model": "Gemini 4 Neon (xHigh)",
         "organization": "google",
         "score": 1761.2524209820704,
-        "published": "2026-12-21"
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 9,
+        "model": "Gemini 4 Carbon (High)",
+        "organization": "google",
+        "score": 1759.1992394572972,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 10,
+        "model": "Gemini Helium (xHigh)",
+        "organization": "google",
+        "score": 1756.1900550299056,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 11,
+        "model": "GPT-6.2 Sol (Max)",
+        "organization": "openai",
+        "score": 1755.7421031171048,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 12,
+        "model": "GPT-6.1 Sol (Max)",
+        "organization": "openai",
+        "score": 1750.0475400079235,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 13,
+        "model": "MAI-Code-2.1",
+        "organization": "microsoft-ai",
+        "score": 1745.3470616000018,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 14,
+        "model": "Claude Fable 5.1 (Max)",
+        "organization": "anthropic",
+        "score": 1743.6526753744224,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 15,
+        "model": "Qwen4-Max (xHigh)",
+        "organization": "alibaba",
+        "score": 1736.5895623058218,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 16,
+        "model": "MiniMax-M4",
+        "organization": "minimax",
+        "score": 1732.2402930843655,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 17,
+        "model": "Muse Wonder Full (Max)",
+        "organization": "meta",
+        "score": 1722.4482449784568,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 18,
+        "model": "Claude Sonnet 5.5 (High)",
+        "organization": "anthropic",
+        "score": 1710.2415391578147,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 19,
+        "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+        "organization": "deepseek",
+        "score": 1705.3130267117804,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 20,
+        "model": "Gemini 4 Hydrogen (xHigh)",
+        "organization": "google",
+        "score": 1697.7572430978921,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 21,
+        "model": "GPT-6.1 Terra (Max)",
+        "organization": "openai",
+        "score": 1694.4022359753453,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 22,
+        "model": "GLM-5.4 (Max)",
+        "organization": "zai",
+        "score": 1692.2594000365584,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 23,
+        "model": "Claude Opus 5 (Max)",
+        "organization": "anthropic",
+        "score": 1692.059746790495,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 24,
+        "model": "Gemini 4 Argon (High)",
+        "organization": "google",
+        "score": 1684.2325969726348,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 25,
+        "model": "Kimi K3.1 Pro (Max)",
+        "organization": "moonshot",
+        "score": 1681.112656049685,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 26,
+        "model": "GPT-6 Sol (Max)",
+        "organization": "openai",
+        "score": 1673.0915537990504,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 27,
+        "model": "Seed-2.2-turbo",
+        "organization": "bytedance",
+        "score": 1672.4717280021373,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 28,
+        "model": "Qwen3.8-Max",
+        "organization": "alibaba",
+        "score": 1670.7757907190721,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 29,
+        "model": "Qwen3.8-Max (0902)",
+        "organization": "alibaba",
+        "score": 1667.7991242491557,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 30,
+        "model": "Kimi K3 (Max)",
+        "organization": "moonshot",
+        "score": 1659.3684124053193,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 31,
+        "model": "Claude Opus 5 (High)",
+        "organization": "anthropic",
+        "score": 1656.8167742633086,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 32,
+        "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+        "organization": "deepseek",
+        "score": 1656.7493113896658,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 33,
+        "model": "Mistral 5 Flash (max)",
+        "organization": "mistral",
+        "score": 1656.4399073858835,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 34,
+        "model": "Hy4",
+        "organization": "tencent",
+        "score": 1652.0241170914687,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 35,
+        "model": "Muse Ember 1.1 (Max)",
+        "organization": "meta",
+        "score": 1651.9022486112017,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 36,
+        "model": "Muse Spark 1.3 (Max)",
+        "organization": "meta",
+        "score": 1651.0095667260011,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 37,
+        "model": "Muse Wonder (Max)",
+        "organization": "meta",
+        "score": 1643.0708672225146,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 38,
+        "model": "Inkling 2 Small",
+        "organization": "thinky",
+        "score": 1639.2731649103457,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 39,
+        "model": "Grok 4.7 (xHigh)",
+        "organization": "xai",
+        "score": 1639.265516598718,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 40,
+        "model": "MiMo-V2.6-Flash",
+        "organization": "xiaomi",
+        "score": 1635.5036070812862,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 41,
+        "model": "Hy4 preview",
+        "organization": "tencent",
+        "score": 1631.3696967139545,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 42,
+        "model": "Qwen3.8-Flash-Next",
+        "organization": "alibaba",
+        "score": 1627.6095722636433,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 43,
+        "model": "Claude Fable 5 (High)",
+        "organization": "anthropic",
+        "score": 1625.5849014661399,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 44,
+        "model": "MiMo-V2.6-Pro",
+        "organization": "xiaomi",
+        "score": 1624.1734784554687,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 45,
+        "model": "GLM-5.3 (Max)",
+        "organization": "zai",
+        "score": 1620.701772325781,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 46,
+        "model": "Grok 4.6 (High)",
+        "organization": "xai",
+        "score": 1618.427115812965,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 47,
+        "model": "Muse Spark 1.3 (xHigh)",
+        "organization": "meta",
+        "score": 1617.1794873337553,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 48,
+        "model": "Ernie 5.5 Flash Preview",
+        "organization": "baidu",
+        "score": 1616.8339275580274,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 49,
+        "model": "GPT-5.6 Sol (xHigh, Codex Harness)",
+        "organization": "openai",
+        "score": 1615.5120960459394,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 50,
+        "model": "Ergo",
+        "organization": "amazon",
+        "score": 1614.193329752426,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 51,
+        "model": "GLM-5.3-Flash",
+        "organization": "zai",
+        "score": 1612.2163454547717,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 52,
+        "model": "GLM-5.2 (Max)",
+        "organization": "zai",
+        "score": 1608.0922426475522,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 53,
+        "model": "Mistral 5 Nano (max)",
+        "organization": "mistral",
+        "score": 1605.604922061129,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 54,
+        "model": "U2 Flash",
+        "organization": "unisound",
+        "score": 1603.9230105170823,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 55,
+        "model": "Claude Haiku 5.5 (High)",
+        "organization": "anthropic",
+        "score": 1595.1272721898945,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 56,
+        "model": "Qwen3.8-27B",
+        "organization": "alibaba",
+        "score": 1590.5461645018186,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 57,
+        "model": "Gemini 3.7 Flash (High)",
+        "organization": "google",
+        "score": 1589.3018371016638,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 58,
+        "model": "Gemini 3.8 Flash (High)",
+        "organization": "google",
+        "score": 1584.5880678324752,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 59,
+        "model": "Muse Ember 1.0 (Max)",
+        "organization": "meta",
+        "score": 1582.6174498545602,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 60,
+        "model": "DeepSeek-V4-Flash (High)",
+        "organization": "deepseek",
+        "score": 1582.0935896554147,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 61,
+        "model": "DeepSeek-V4-Pro (High, 20260813)",
+        "organization": "deepseek",
+        "score": 1581.5743225513738,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 62,
+        "model": "MiniMax-M3.1-Flash",
+        "organization": "minimax",
+        "score": 1581.3031938248673,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 63,
+        "model": "Step 5 Preview (High)",
+        "organization": "stepfun",
+        "score": 1580.7068373404968,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 64,
+        "model": "GPT-6 Luna (Max)",
+        "organization": "openai",
+        "score": 1580.6938986445916,
+        "published": "2026-12-21",
+        "tier": "max"
+      },
+      {
+        "rank": 65,
+        "model": "Hy4 Flash",
+        "organization": "tencent",
+        "score": 1576.2438240422844,
+        "published": "2026-12-21",
+        "tier": "flash"
+      },
+      {
+        "rank": 66,
+        "model": "Mistral Large 4",
+        "organization": "mistral",
+        "score": 1569.052720571031,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 67,
+        "model": "Qwen4-35B-A3B",
+        "organization": "alibaba",
+        "score": 1564.7532827799287,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 68,
+        "model": "Inkling 2 Mini",
+        "organization": "thinky",
+        "score": 1559.4506005972917,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 69,
+        "model": "Claude Opus 4.7 (High)",
+        "organization": "anthropic",
+        "score": 1557.3494856118668,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 70,
+        "model": "Claude Opus 4.8 (High)",
+        "organization": "anthropic",
+        "score": 1555.8467799665746,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 71,
+        "model": "Claude Opus 4.7",
+        "organization": "anthropic",
+        "score": 1555.7640736061835,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 72,
+        "model": "Grok 4.5",
+        "organization": "xai",
+        "score": 1552.793704960547,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 73,
+        "model": "Claude Opus 4.6 (High)",
+        "organization": "anthropic",
+        "score": 1546.7884182356188,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 74,
+        "model": "Muse Spark 1.1",
+        "organization": "meta",
+        "score": 1541.100999282036,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 75,
+        "model": "Claude Sonnet 5 (High)",
+        "organization": "anthropic",
+        "score": 1540.1749702718257,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 76,
+        "model": "Gemini 3.6 Flash (High)",
+        "organization": "google",
+        "score": 1537.946576842412,
+        "published": "2026-12-21",
+        "tier": "high"
+      },
+      {
+        "rank": 77,
+        "model": "Claude Opus 4.6",
+        "organization": "anthropic",
+        "score": 1536.836829877203,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 78,
+        "model": "Claude Opus 4.8",
+        "organization": "anthropic",
+        "score": 1536.6821429024108,
+        "published": "2026-12-21",
+        "tier": null
+      },
+      {
+        "rank": 79,
+        "model": "Muse Spark 1.2 (xHigh)",
+        "organization": "meta",
+        "score": 1533.4620211089268,
+        "published": "2026-12-21",
+        "tier": "xhigh"
+      },
+      {
+        "rank": 80,
+        "model": "Claude Sonnet 4.6",
+        "organization": "anthropic",
+        "score": 1522.0750735698155,
+        "published": "2026-12-21",
+        "tier": null
       }
     ]
   },
@@ -188,13 +1932,168 @@
       "effort": "high",
       "client_hint": "claude",
       "recommendation": {
-        "rank": 1,
-        "model": "Claude Fable 5.2 (Max)",
+        "rank": 8,
+        "model": "Claude Opus 5.5 (High)",
         "organization": "anthropic",
         "score": null,
         "published": "2026-12-21",
+        "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 1,
+            "model": "Claude Fable 5.2 (Max)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor",
+            "client": "claude"
+          },
+          {
+            "rank": 8,
+            "model": "Claude Opus 5.5 (High)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada",
+            "client": "claude"
+          },
+          {
+            "rank": 17,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "economica",
+            "client": "claude"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 1,
+              "model": "Claude Fable 5.2 (Max)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 8,
+              "model": "Claude Opus 5.5 (High)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 17,
+              "model": "Claude Sonnet 5.5 (High)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ],
+          "cursor": [
+            {
+              "rank": 42,
+              "model": "Grok 4.7 (xHigh)",
+              "organization": "xai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "cursor"
+            },
+            {
+              "rank": 53,
+              "model": "Grok 4.6 (xHigh)",
+              "organization": "xai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "equilibrada",
+              "client": "cursor"
+            }
+          ],
+          "codex": [
+            {
+              "rank": 2,
+              "model": "GPT-6.3 Astra (Max)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "codex"
+            },
+            {
+              "rank": 11,
+              "model": "GPT-6 Astra (Max)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "equilibrada",
+              "client": "codex"
+            },
+            {
+              "rank": 6,
+              "model": "GPT-6.3 Astra (Medium)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "medium",
+              "slot": "economica",
+              "client": "codex"
+            }
+          ],
+          "antigravity": [
+            {
+              "rank": 4,
+              "model": "Gemini 4 Neon (xHigh)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "antigravity"
+            },
+            {
+              "rank": 5,
+              "model": "Gemini 4 Carbon (High)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "antigravity"
+            },
+            {
+              "rank": 18,
+              "model": "Gemini 4 Argon (High)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "antigravity"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     },
     {
@@ -204,14 +2103,158 @@
       "effort": "medium",
       "client_hint": "cursor",
       "recommendation": {
-        "rank": 1,
-        "model": "Claude Fable 5.2 (Max)",
-        "organization": "anthropic",
+        "rank": 53,
+        "model": "Grok 4.6 (xHigh)",
+        "organization": "xai",
         "score": null,
         "published": "2026-12-21",
+        "tier": "xhigh",
+        "slot": "equilibrada",
         "client": "cursor",
         "effort": "medium",
-        "note": "Ningún modelo del top Arena es típico de cursor; usa el mejor que tengas en ese cliente."
+        "options": [
+          {
+            "rank": 42,
+            "model": "Grok 4.7 (xHigh)",
+            "organization": "xai",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "xhigh",
+            "slot": "mejor",
+            "client": "cursor"
+          },
+          {
+            "rank": 53,
+            "model": "Grok 4.6 (xHigh)",
+            "organization": "xai",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "xhigh",
+            "slot": "equilibrada",
+            "client": "cursor"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 1,
+              "model": "Claude Fable 5.2 (Max)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 8,
+              "model": "Claude Opus 5.5 (High)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 17,
+              "model": "Claude Sonnet 5.5 (High)",
+              "organization": "anthropic",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ],
+          "cursor": [
+            {
+              "rank": 42,
+              "model": "Grok 4.7 (xHigh)",
+              "organization": "xai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "cursor"
+            },
+            {
+              "rank": 53,
+              "model": "Grok 4.6 (xHigh)",
+              "organization": "xai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "equilibrada",
+              "client": "cursor"
+            }
+          ],
+          "codex": [
+            {
+              "rank": 2,
+              "model": "GPT-6.3 Astra (Max)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "codex"
+            },
+            {
+              "rank": 11,
+              "model": "GPT-6 Astra (Max)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "equilibrada",
+              "client": "codex"
+            },
+            {
+              "rank": 6,
+              "model": "GPT-6.3 Astra (Medium)",
+              "organization": "openai",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "medium",
+              "slot": "economica",
+              "client": "codex"
+            }
+          ],
+          "antigravity": [
+            {
+              "rank": 4,
+              "model": "Gemini 4 Neon (xHigh)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "antigravity"
+            },
+            {
+              "rank": 5,
+              "model": "Gemini 4 Carbon (High)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "antigravity"
+            },
+            {
+              "rank": 18,
+              "model": "Gemini 4 Argon (High)",
+              "organization": "google",
+              "score": null,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "antigravity"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     },
     {
@@ -221,13 +2264,178 @@
       "effort": "medium",
       "client_hint": "claude",
       "recommendation": {
-        "rank": 2,
-        "model": "Claude Opus 5.5 (Max)",
+        "rank": 18,
+        "model": "Claude Sonnet 5.5 (High)",
         "organization": "anthropic",
-        "score": 1819.8377505675621,
+        "score": 1710.2415391578147,
         "published": "2026-12-21",
+        "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "medium"
+        "effort": "medium",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor",
+            "client": "claude"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada",
+            "client": "claude"
+          },
+          {
+            "rank": 31,
+            "model": "Claude Opus 5 (High)",
+            "organization": "anthropic",
+            "score": 1656.8167742633086,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "economica",
+            "client": "claude"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 2,
+              "model": "Claude Opus 5.5 (Max)",
+              "organization": "anthropic",
+              "score": 1819.8377505675621,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 18,
+              "model": "Claude Sonnet 5.5 (High)",
+              "organization": "anthropic",
+              "score": 1710.2415391578147,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 31,
+              "model": "Claude Opus 5 (High)",
+              "organization": "anthropic",
+              "score": 1656.8167742633086,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ],
+          "cursor": [
+            {
+              "rank": 39,
+              "model": "Grok 4.7 (xHigh)",
+              "organization": "xai",
+              "score": 1639.265516598718,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "cursor"
+            },
+            {
+              "rank": 46,
+              "model": "Grok 4.6 (High)",
+              "organization": "xai",
+              "score": 1618.427115812965,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "cursor"
+            },
+            {
+              "rank": 72,
+              "model": "Grok 4.5",
+              "organization": "xai",
+              "score": 1552.793704960547,
+              "published": "2026-12-21",
+              "tier": null,
+              "slot": "economica",
+              "client": "cursor"
+            }
+          ],
+          "codex": [
+            {
+              "rank": 1,
+              "model": "GPT-6.3 Astra (Max)",
+              "organization": "openai",
+              "score": 1939.4544139714376,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "codex"
+            },
+            {
+              "rank": 4,
+              "model": "GPT-6.2 Astra (Max)",
+              "organization": "openai",
+              "score": 1780.198355122422,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "equilibrada",
+              "client": "codex"
+            },
+            {
+              "rank": 7,
+              "model": "GPT-6 Astra (Max)",
+              "organization": "openai",
+              "score": 1766.3970925360622,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "economica",
+              "client": "codex"
+            }
+          ],
+          "antigravity": [
+            {
+              "rank": 8,
+              "model": "Gemini 4 Neon (xHigh)",
+              "organization": "google",
+              "score": 1761.2524209820704,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "antigravity"
+            },
+            {
+              "rank": 9,
+              "model": "Gemini 4 Carbon (High)",
+              "organization": "google",
+              "score": 1759.1992394572972,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "antigravity"
+            },
+            {
+              "rank": 24,
+              "model": "Gemini 4 Argon (High)",
+              "organization": "google",
+              "score": 1684.2325969726348,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "antigravity"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     },
     {
@@ -237,13 +2445,178 @@
       "effort": "high",
       "client_hint": "claude",
       "recommendation": {
-        "rank": 2,
-        "model": "Claude Opus 5.5 (Max)",
+        "rank": 18,
+        "model": "Claude Sonnet 5.5 (High)",
         "organization": "anthropic",
-        "score": 1819.8377505675621,
+        "score": 1710.2415391578147,
         "published": "2026-12-21",
+        "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor",
+            "client": "claude"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada",
+            "client": "claude"
+          },
+          {
+            "rank": 31,
+            "model": "Claude Opus 5 (High)",
+            "organization": "anthropic",
+            "score": 1656.8167742633086,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "economica",
+            "client": "claude"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 2,
+              "model": "Claude Opus 5.5 (Max)",
+              "organization": "anthropic",
+              "score": 1819.8377505675621,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 18,
+              "model": "Claude Sonnet 5.5 (High)",
+              "organization": "anthropic",
+              "score": 1710.2415391578147,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 31,
+              "model": "Claude Opus 5 (High)",
+              "organization": "anthropic",
+              "score": 1656.8167742633086,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ],
+          "cursor": [
+            {
+              "rank": 39,
+              "model": "Grok 4.7 (xHigh)",
+              "organization": "xai",
+              "score": 1639.265516598718,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "cursor"
+            },
+            {
+              "rank": 46,
+              "model": "Grok 4.6 (High)",
+              "organization": "xai",
+              "score": 1618.427115812965,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "cursor"
+            },
+            {
+              "rank": 72,
+              "model": "Grok 4.5",
+              "organization": "xai",
+              "score": 1552.793704960547,
+              "published": "2026-12-21",
+              "tier": null,
+              "slot": "economica",
+              "client": "cursor"
+            }
+          ],
+          "codex": [
+            {
+              "rank": 1,
+              "model": "GPT-6.3 Astra (Max)",
+              "organization": "openai",
+              "score": 1939.4544139714376,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "codex"
+            },
+            {
+              "rank": 4,
+              "model": "GPT-6.2 Astra (Max)",
+              "organization": "openai",
+              "score": 1780.198355122422,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "equilibrada",
+              "client": "codex"
+            },
+            {
+              "rank": 7,
+              "model": "GPT-6 Astra (Max)",
+              "organization": "openai",
+              "score": 1766.3970925360622,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "economica",
+              "client": "codex"
+            }
+          ],
+          "antigravity": [
+            {
+              "rank": 8,
+              "model": "Gemini 4 Neon (xHigh)",
+              "organization": "google",
+              "score": 1761.2524209820704,
+              "published": "2026-12-21",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "antigravity"
+            },
+            {
+              "rank": 9,
+              "model": "Gemini 4 Carbon (High)",
+              "organization": "google",
+              "score": 1759.1992394572972,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "antigravity"
+            },
+            {
+              "rank": 24,
+              "model": "Gemini 4 Argon (High)",
+              "organization": "google",
+              "score": 1684.2325969726348,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "antigravity"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     },
     {
@@ -254,13 +2627,82 @@
       "client_hint": "claude",
       "pin_client": "claude",
       "recommendation": {
-        "rank": 2,
-        "model": "Claude Opus 5.5 (Max)",
+        "rank": 18,
+        "model": "Claude Sonnet 5.5 (High)",
         "organization": "anthropic",
-        "score": 1819.8377505675621,
+        "score": 1710.2415391578147,
         "published": "2026-12-21",
+        "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor",
+            "client": "claude"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada",
+            "client": "claude"
+          },
+          {
+            "rank": 31,
+            "model": "Claude Opus 5 (High)",
+            "organization": "anthropic",
+            "score": 1656.8167742633086,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "economica",
+            "client": "claude"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 2,
+              "model": "Claude Opus 5.5 (Max)",
+              "organization": "anthropic",
+              "score": 1819.8377505675621,
+              "published": "2026-12-21",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 18,
+              "model": "Claude Sonnet 5.5 (High)",
+              "organization": "anthropic",
+              "score": 1710.2415391578147,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 31,
+              "model": "Claude Opus 5 (High)",
+              "organization": "anthropic",
+              "score": 1656.8167742633086,
+              "published": "2026-12-21",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     },
     {
@@ -270,14 +2712,178 @@
       "effort": "low",
       "client_hint": "cursor",
       "recommendation": {
-        "rank": 1,
-        "model": "GPT-6.3 Astra (Max)",
-        "organization": "openai",
-        "score": 1551.5404968490843,
+        "rank": 44,
+        "model": "Grok 4.20 Beta 1",
+        "organization": "xai",
+        "score": 1474.9961933309346,
         "published": "2026-12-20",
+        "tier": null,
+        "slot": "equilibrada",
         "client": "cursor",
         "effort": "low",
-        "note": "Ningún modelo del top Arena es típico de cursor; usa el mejor que tengas en ese cliente."
+        "options": [
+          {
+            "rank": 79,
+            "model": "Grok 4.6 (High)",
+            "organization": "xai",
+            "score": 1456.6474001723868,
+            "published": "2026-12-20",
+            "tier": "high",
+            "slot": "mejor",
+            "client": "cursor"
+          },
+          {
+            "rank": 44,
+            "model": "Grok 4.20 Beta 1",
+            "organization": "xai",
+            "score": 1474.9961933309346,
+            "published": "2026-12-20",
+            "tier": null,
+            "slot": "equilibrada",
+            "client": "cursor"
+          },
+          {
+            "rank": 53,
+            "model": "Grok 4.20 Beta (Reasoning, 0309)",
+            "organization": "xai",
+            "score": 1472.285603454999,
+            "published": "2026-12-20",
+            "tier": null,
+            "slot": "economica",
+            "client": "cursor"
+          }
+        ],
+        "by_client": {
+          "claude": [
+            {
+              "rank": 6,
+              "model": "Claude Fable 5.2 (Max)",
+              "organization": "anthropic",
+              "score": 1505.922259243448,
+              "published": "2026-12-20",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "claude"
+            },
+            {
+              "rank": 7,
+              "model": "Claude Fable 5 (High)",
+              "organization": "anthropic",
+              "score": 1504.1048194316468,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "claude"
+            },
+            {
+              "rank": 8,
+              "model": "Claude Opus 5.5 (High)",
+              "organization": "anthropic",
+              "score": 1503.3763181987533,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "economica",
+              "client": "claude"
+            }
+          ],
+          "cursor": [
+            {
+              "rank": 79,
+              "model": "Grok 4.6 (High)",
+              "organization": "xai",
+              "score": 1456.6474001723868,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "mejor",
+              "client": "cursor"
+            },
+            {
+              "rank": 44,
+              "model": "Grok 4.20 Beta 1",
+              "organization": "xai",
+              "score": 1474.9961933309346,
+              "published": "2026-12-20",
+              "tier": null,
+              "slot": "equilibrada",
+              "client": "cursor"
+            },
+            {
+              "rank": 53,
+              "model": "Grok 4.20 Beta (Reasoning, 0309)",
+              "organization": "xai",
+              "score": 1472.285603454999,
+              "published": "2026-12-20",
+              "tier": null,
+              "slot": "economica",
+              "client": "cursor"
+            }
+          ],
+          "codex": [
+            {
+              "rank": 1,
+              "model": "GPT-6.3 Astra (Max)",
+              "organization": "openai",
+              "score": 1551.5404968490843,
+              "published": "2026-12-20",
+              "tier": "max",
+              "slot": "mejor",
+              "client": "codex"
+            },
+            {
+              "rank": 34,
+              "model": "GPT-5.5 (High)",
+              "organization": "openai",
+              "score": 1481.4494682037334,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "codex"
+            },
+            {
+              "rank": 45,
+              "model": "GPT-5.4 (High)",
+              "organization": "openai",
+              "score": 1474.9363677669671,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "economica",
+              "client": "codex"
+            }
+          ],
+          "antigravity": [
+            {
+              "rank": 4,
+              "model": "Gemini 4 Neon (xHigh)",
+              "organization": "google",
+              "score": 1514.028857164889,
+              "published": "2026-12-20",
+              "tier": "xhigh",
+              "slot": "mejor",
+              "client": "antigravity"
+            },
+            {
+              "rank": 2,
+              "model": "Gemini 4 Carbon (High)",
+              "organization": "google",
+              "score": 1528.3065701988717,
+              "published": "2026-12-20",
+              "tier": "high",
+              "slot": "equilibrada",
+              "client": "antigravity"
+            },
+            {
+              "rank": 39,
+              "model": "Gemini 3.5 Flash (Medium)",
+              "organization": "google",
+              "score": 1476.0484576610193,
+              "published": "2026-12-20",
+              "tier": "medium",
+              "slot": "economica",
+              "client": "antigravity"
+            }
+          ]
+        },
+        "note": "Solo muestra familias de clientes que la persona tenga. Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
       }
     }
   ]
