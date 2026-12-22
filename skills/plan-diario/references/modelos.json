@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-22",
-  "generated_at_utc": "2026-12-22T20:57:10Z",
+  "generated_at_utc": "2026-12-22T21:07:17Z",
   "dataset": "lmarena-ai/leaderboard-dataset",
   "source": "https://datasets-server.huggingface.co/rows",
   "errors": [],
@@ -986,8 +986,39 @@
         "score": null,
         "published": "2026-12-21",
         "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 1,
+            "model": "Claude Fable 5.2 (Max)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 8,
+            "model": "Claude Opus 5.5 (High)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 6,
+            "model": "GPT-6.3 Astra (Medium)",
+            "organization": "openai",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "medium",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     },
     {
@@ -1003,9 +1034,39 @@
         "score": null,
         "published": "2026-12-21",
         "tier": "high",
+        "slot": "equilibrada",
         "client": "cursor",
         "effort": "medium",
-        "note": "Ningún modelo eficiente típico de cursor; usa el equivalente medio/high que tengas en ese cliente, no Max."
+        "options": [
+          {
+            "rank": 1,
+            "model": "Claude Fable 5.2 (Max)",
+            "organization": "anthropic",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 5,
+            "model": "Gemini 4 Carbon (High)",
+            "organization": "google",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 6,
+            "model": "GPT-6.3 Astra (Medium)",
+            "organization": "openai",
+            "score": null,
+            "published": "2026-12-21",
+            "tier": "medium",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     },
     {
@@ -1021,8 +1082,39 @@
         "score": 1710.2415391578147,
         "published": "2026-12-21",
         "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "medium"
+        "effort": "medium",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 40,
+            "model": "MiMo-V2.6-Flash",
+            "organization": "xiaomi",
+            "score": 1635.5036070812862,
+            "published": "2026-12-21",
+            "tier": "flash",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     },
     {
@@ -1038,8 +1130,39 @@
         "score": 1710.2415391578147,
         "published": "2026-12-21",
         "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 40,
+            "model": "MiMo-V2.6-Flash",
+            "organization": "xiaomi",
+            "score": 1635.5036070812862,
+            "published": "2026-12-21",
+            "tier": "flash",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     },
     {
@@ -1056,8 +1179,39 @@
         "score": 1710.2415391578147,
         "published": "2026-12-21",
         "tier": "high",
+        "slot": "equilibrada",
         "client": "claude",
-        "effort": "high"
+        "effort": "high",
+        "options": [
+          {
+            "rank": 2,
+            "model": "Claude Opus 5.5 (Max)",
+            "organization": "anthropic",
+            "score": 1819.8377505675621,
+            "published": "2026-12-21",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 18,
+            "model": "Claude Sonnet 5.5 (High)",
+            "organization": "anthropic",
+            "score": 1710.2415391578147,
+            "published": "2026-12-21",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 40,
+            "model": "MiMo-V2.6-Flash",
+            "organization": "xiaomi",
+            "score": 1635.5036070812862,
+            "published": "2026-12-21",
+            "tier": "flash",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     },
     {
@@ -1067,15 +1221,45 @@
       "effort": "low",
       "client_hint": "cursor",
       "recommendation": {
-        "rank": 39,
-        "model": "Gemini 3.5 Flash (Medium)",
+        "rank": 2,
+        "model": "Gemini 4 Carbon (High)",
         "organization": "google",
-        "score": 1476.0484576610193,
+        "score": 1528.3065701988717,
         "published": "2026-12-20",
-        "tier": "medium",
+        "tier": "high",
+        "slot": "equilibrada",
         "client": "cursor",
         "effort": "low",
-        "note": "Ningún modelo eficiente típico de cursor; usa el equivalente medio/high que tengas en ese cliente, no Max."
+        "options": [
+          {
+            "rank": 1,
+            "model": "GPT-6.3 Astra (Max)",
+            "organization": "openai",
+            "score": 1551.5404968490843,
+            "published": "2026-12-20",
+            "tier": "max",
+            "slot": "mejor"
+          },
+          {
+            "rank": 2,
+            "model": "Gemini 4 Carbon (High)",
+            "organization": "google",
+            "score": 1528.3065701988717,
+            "published": "2026-12-20",
+            "tier": "high",
+            "slot": "equilibrada"
+          },
+          {
+            "rank": 39,
+            "model": "Gemini 3.5 Flash (Medium)",
+            "organization": "google",
+            "score": 1476.0484576610193,
+            "published": "2026-12-20",
+            "tier": "medium",
+            "slot": "economica"
+          }
+        ],
+        "note": "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), económica (Medium/Flash). Traduce a lo que el cliente permita."
       }
     }
   ]

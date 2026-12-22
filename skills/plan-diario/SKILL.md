@@ -107,15 +107,20 @@ Lee `references/modelos.md`. **No** llames APIs de ranking. Si `generated_at`
 tiene más de 7 días, **ofrece** `actualizar-catalogo-modelos`. Capa local
 opcional: `~/.agentbus/modelos-locales.md`.
 
-**No sugieras Max/xHigh por defecto.** El catálogo ya elige el mejor modelo
-*dentro de un tope de coste* (High o Medium). Max solo si la persona lo pide
-o la tarea se atascó con el modelo medio.
+**Siempre ofrece tres opciones** por sesión/tarea, en este orden:
 
-| Esfuerzo | Cuándo | Tope Arena |
-|---|---|---|
-| high | plan de épica, arquitectura, bug sin causa, seguridad, review | High, no Max |
-| medium | implementar con plan y archivos acotados; orquestar | High o Medium |
-| low | docs, chore, avisos, seguimiento QA | Medium / Flash |
+1. **Mejor** — Max/xHigh (más capaz, más caro).
+2. **Equilibrada** — High (**sugerida** para el gasto de la semana).
+3. **Económica** — Medium/Flash.
+
+No elijas Max solo. Di las tres, marca la equilibrada, y deja que la persona
+escoja. Si el cliente no tiene ese modelo, traduce al equivalente que sí abra.
+
+| Esfuerzo de la tarea | Cuándo |
+|---|---|
+| high | plan de épica, arquitectura, bug sin causa, seguridad, review |
+| medium | implementar con plan acotado; orquestar |
+| low | docs, chore, avisos, seguimiento QA |
 
 ## 5. Grafo agentbus
 
@@ -152,6 +157,7 @@ Catálogo modelos: <generated_at>
 
 ## Cola (sigue en alcance, no hoy salvo que se pida)
 ## Sesiones propuestas (no abrir ni crear worktrees todavía)
+Por sesión: tres modelos (mejor / equilibrada / económica)
 ```
 
 **Cierre:** el plan y una pregunta: si confirma foco y sesiones. No ejecutes

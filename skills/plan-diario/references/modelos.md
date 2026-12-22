@@ -3,17 +3,69 @@
 Generado: **2026-12-22**. Fuente: dataset público `lmarena-ai/leaderboard-dataset` (Hugging Face, split `latest`, categoría `overall`).
 OpenRouter y servicios de pago no se usan. El daily lee esta tabla, no la API.
 
-No elige el #1 Max: por tarea usa el mejor modelo **dentro del tope de coste** (low ≤ medium/flash, medium/high ≤ High; Max/xHigh solo si no hay High).
+Cada tarea tiene **tres opciones**: mejor (Max/xHigh) → equilibrada (High, la sugerida) → económica (Medium/Flash). El daily las ofrece; no elige Max solo.
 Traduce a lo que **puedas abrir** (`~/.agentbus/modelos-locales.md` si existe).
 
-| Tarea | Esfuerzo | Cliente (pista) | Modelo (eficiente) | Tier Arena | Leaderboard |
-|---|---|---|---|---|---|
-| Planificar / análisis | high | claude | Claude Opus 5.5 (High) | high | agent |
-| Orquestar el día / handoffs | medium | cursor | Gemini 4 Carbon (High) | high | agent |
-| Implementar código | medium | claude | Claude Sonnet 5.5 (High) | high | webdev |
-| Revisar código o seguridad | high | claude | Claude Sonnet 5.5 (High) | high | webdev |
-| Diseño de interfaz (Claude Design) | high | claude | Claude Sonnet 5.5 (High) | high | webdev |
-| Docs, Q&A, chores | low | cursor | Gemini 3.5 Flash (Medium) | medium | text_style_control |
+### Planificar / análisis
+
+Esfuerzo de la tarea: **high**. Cliente pista: **claude**. Leaderboard: `agent`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | Claude Fable 5.2 (Max) | max | 1 |
+| Equilibrada (sugerida) | Claude Opus 5.5 (High) | high | 8 |
+| Económica | GPT-6.3 Astra (Medium) | medium | 6 |
+
+### Orquestar el día / handoffs
+
+Esfuerzo de la tarea: **medium**. Cliente pista: **cursor**. Leaderboard: `agent`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | Claude Fable 5.2 (Max) | max | 1 |
+| Equilibrada (sugerida) | Gemini 4 Carbon (High) | high | 5 |
+| Económica | GPT-6.3 Astra (Medium) | medium | 6 |
+
+### Implementar código
+
+Esfuerzo de la tarea: **medium**. Cliente pista: **claude**. Leaderboard: `webdev`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | Claude Opus 5.5 (Max) | max | 2 |
+| Equilibrada (sugerida) | Claude Sonnet 5.5 (High) | high | 18 |
+| Económica | MiMo-V2.6-Flash | flash | 40 |
+
+### Revisar código o seguridad
+
+Esfuerzo de la tarea: **high**. Cliente pista: **claude**. Leaderboard: `webdev`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | Claude Opus 5.5 (Max) | max | 2 |
+| Equilibrada (sugerida) | Claude Sonnet 5.5 (High) | high | 18 |
+| Económica | MiMo-V2.6-Flash | flash | 40 |
+
+### Diseño de interfaz (Claude Design)
+
+Esfuerzo de la tarea: **high**. Cliente pista: **claude**. Leaderboard: `webdev`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | Claude Opus 5.5 (Max) | max | 2 |
+| Equilibrada (sugerida) | Claude Sonnet 5.5 (High) | high | 18 |
+| Económica | MiMo-V2.6-Flash | flash | 40 |
+
+### Docs, Q&A, chores
+
+Esfuerzo de la tarea: **low**. Cliente pista: **cursor**. Leaderboard: `text_style_control`.
+
+| Opción | Modelo | Tier | Rank Arena |
+|---|---|---|---|
+| Mejor | GPT-6.3 Astra (Max) | max | 1 |
+| Equilibrada (sugerida) | Gemini 4 Carbon (High) | high | 2 |
+| Económica | Gemini 3.5 Flash (Medium) | medium | 39 |
+
 
 ## Tops por leaderboard
 
