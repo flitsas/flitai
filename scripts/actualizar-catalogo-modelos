@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Refresca el catálogo de modelos del plan-diario (Arena HF, gratis).
+
+Lee el dataset público lmarena-ai/leaderboard-dataset (splits latest) y escribe
+skills/plan-diario/references/modelos.json y modelos.md. No usa APIs de pago.
+
+Uso: actualizar-catalogo-modelos
+El daily no lo lanza solo: hace falta confirmarlo cuando el catálogo tenga >7 días.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+DATASET = "lmarena-ai/leaderboard-dataset"
+API = "https://datasets-server.huggingface.co/rows"
+TOP = 8
+TIMEOUT = 45
+
+# Tarea del daily → subset Arena y esfuerzo por defecto (el esfuerzo no es ranking).
+TASKS = [
+    {
+        "id": "plan",
+        "label": "Planificar / análisis",
+        "subset": "agent",
+        "effort": "high",
+        "client_hint": "claude",
+    },
+    {
+        "id": "orchestrate",
+        "label": "Orquestar el día / handoffs",
+        "subset": "agent",
+        "effort": "medium",
+        "client_hint": "cursor",
+    },
+    {
+        "id": "implement",
+        "label": "Implementar código",
+        "subset": "webdev",
+        "effort": "medium",
+        "client_hint": "claude",
+    },
+    {
+        "id": "review",
+        "label": "Revisar código o seguridad",
+        "subset": "webdev",
+        "effort": "high",
+        "client_hint": "claude",
+    },
+    {
+        "id": "design_ui",
+        "label": "Diseño de interfaz (Claude Design)",
+        "subset": "webdev",
+        "effort": "high",
+        "client_hint": "claude",
+        "pin_client": "claude",
+    },
+    {
+        "id": "chat",
+        "label": "Docs, Q&A, chores",
+        "subset": "text_style_control",
+        "effort": "low",
+        "client_hint": "cursor",
+    },
+]
+
+
+def library_root() -> Path:
+    here = Path(__file__).resolve()
+    return here.parent.parent
+
+
+def fetch_latest(config: str) -> list[dict]:
+    params = urllib.parse.urlencode(
+        {
+            "dataset": DATASET,
+            "config": config,
+            "split": "latest",
+            "offset": 0,
+            "length": 40,
+        }
+    )
+    req = urllib.request.Request(
+        f"{API}?{params}",
+        headers={"User-Agent": "flitai-plan-diario/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        payload = json.load(resp)
+    rows = []
+    for item in payload.get("rows") or []:
+        row = item.get("row") or {}
+        if str(row.get("category") or "").lower() != "overall":
+            continue
+        rows.append(row)
+        if len(rows) >= TOP:
+            break
+    return rows
+
+
+def compact(row: dict) -> dict:
+    return {
+        "rank": row.get("rank"),
+        "model": row.get("model_name"),
+        "organization": row.get("organization"),
+        "score": row.get("rating") or row.get("index_score"),
+        "published": (row.get("leaderboard_publish_date") or "")[:10],
+    }
+
+
+def family_of(name: str) -> str | None:
+    n = (name or "").lower()
+    if "claude" in n:
+        return "claude"
+    if "gemini" in n:
+        return "antigravity"
+    if "gpt" in n or "codex" in n:
+        return "codex"
+    if "grok" in n:
+        return "cursor"
+    return None
+
+
+def pick(rows: list[dict], task: dict) -> dict | None:
+    if not rows:
+        return None
+    want = task.get("pin_client") or task["client_hint"]
+    match = None
+    for row in rows:
+        family = family_of(row.get("model") or "")
+        if family == want:
+            match = dict(row)
+            break
+    chosen = match or dict(rows[0])
+    chosen["client"] = want
+    chosen["effort"] = task["effort"]
+    if match is None:
+        chosen["note"] = (
+            f"Ningún modelo del top Arena es típico de {want}; "
+            "usa el mejor que tengas en ese cliente."
+        )
+    return chosen
+
+
+def render_md(doc: dict) -> str:
+    lines = [
+        "# Catálogo de modelos (plan-diario)",
+        "",
+        f"Generado: **{doc['generated_at']}**. Fuente: dataset público "
+        f"`{DATASET}` (Hugging Face, split `latest`, categoría `overall`).",
+        "OpenRouter y servicios de pago no se usan. El daily lee esta tabla, no la API.",
+        "",
+        "Traduce el modelo a lo que **puedas abrir** en esa máquina "
+        "(`~/.agentbus/modelos-locales.md` si existe).",
+        "",
+        "| Tarea | Esfuerzo | Cliente (pista) | Modelo (Arena #1 overall) | Leaderboard | Publicado |",
+        "|---|---|---|---|---|---|",
+    ]
+    for t in doc["tasks"]:
+        rec = t.get("recommendation") or {}
+        lines.append(
+            "| {label} | {effort} | {client} | {model} | {subset} | {pub} |".format(
+                label=t["label"],
+                effort=t["effort"],
+                client=rec.get("client") or t["client_hint"],
+                model=rec.get("model") or "—",
+                subset=t["subset"],
+                pub=rec.get("published") or "—",
+            )
+        )
+    lines += [
+        "",
+        "## Tops por leaderboard",
+        "",
+    ]
+    for name, rows in doc.get("leaderboards", {}).items():
+        lines.append(f"### `{name}`")
+        lines.append("")
+        lines.append("| Rank | Modelo | Org | Fecha |")
+        lines.append("|---|---|---|---|")
+        for r in rows:
+            lines.append(
+                f"| {r.get('rank')} | {r.get('model')} | {r.get('organization')} | {r.get('published')} |"
+            )
+        lines.append("")
+    lines.append(
+        "Diseño de interfaz sustancial: sesión **Claude** (Claude Design), "
+        "aunque otro modelo lidere webdev."
+    )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    root = library_root()
+    dest = root / "skills" / "plan-diario" / "references"
+    dest.mkdir(parents=True, exist_ok=True)
+
+    needed = sorted({t["subset"] for t in TASKS})
+    boards: dict[str, list[dict]] = {}
+    errors: list[str] = []
+    for subset in needed:
+        try:
+            rows = fetch_latest(subset)
+            boards[subset] = [compact(r) for r in rows]
+            if not rows:
+                errors.append(f"{subset}: sin filas overall")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            errors.append(f"{subset}: {exc}")
+            boards[subset] = []
+
+    if all(not v for v in boards.values()):
+        print("No pude leer Arena. Dejo el catálogo anterior.", file=sys.stderr)
+        for e in errors:
+            print(e, file=sys.stderr)
+        return 1
+
+    tasks_out = []
+    for t in TASKS:
+        rec = pick(boards.get(t["subset"]) or [], t)
+        item = dict(t)
+        item["recommendation"] = rec
+        tasks_out.append(item)
+
+    today = date.today().isoformat()
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    doc = {
+        "generated_at": today,
+        "generated_at_utc": stamp,
+        "dataset": DATASET,
+        "source": API,
+        "errors": errors,
+        "leaderboards": boards,
+        "tasks": tasks_out,
+    }
+    json_path = dest / "modelos.json"
+    md_path = dest / "modelos.md"
+    json_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    md_path.write_text(render_md(doc), encoding="utf-8")
+    print(f"Escrito {json_path}")
+    print(f"Escrito {md_path}")
+    if errors:
+        print("Avisos:", file=sys.stderr)
+        for e in errors:
+            print(f"  {e}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

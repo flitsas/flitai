@@ -20,7 +20,10 @@ principal; no actives a nadie sin preguntar.
 
 ## 0. Inicio — activar el trabajo en Azure
 
-- Al empezar a trabajar, **activa el work item**: `az-estado <id> Active`.
+- Si arrancas el **día** con varios ítems (épicas, bugs, PRs), primero
+  `plan-diario` (`/daily`): inventario, sesiones y worktrees. Esta skill
+  cubre **una** funcionalidad hasta producción, no el daily.
+- Al empezar a trabajar **ese** work item, **actívalo**: `az-estado <id> Active`.
 - Lee el requerimiento completo (descripción, criterios de aceptación,
   adjuntos). Si falta información para estimar o diseñar, se pide antes de
   planificar, no durante el desarrollo.
