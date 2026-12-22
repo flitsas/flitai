@@ -19,8 +19,16 @@ from pathlib import Path
 
 DATASET = "lmarena-ai/leaderboard-dataset"
 API = "https://datasets-server.huggingface.co/rows"
-BOARD_N = 40
+BOARD_N = 80
+PAGE = 40
 BOARD_SHOW = 12
+CLIENTS = ("claude", "cursor", "codex", "antigravity")
+CLIENT_TITLE = {
+    "claude": "Claude",
+    "cursor": "Cursor (Grok)",
+    "codex": "Codex (GPT)",
+    "antigravity": "Gemini / Antigravity",
+}
 TIMEOUT = 45
 
 TIER_COST = {
@@ -95,29 +103,37 @@ def library_root() -> Path:
 
 
 def fetch_latest(config: str) -> list[dict]:
-    params = urllib.parse.urlencode(
-        {
-            "dataset": DATASET,
-            "config": config,
-            "split": "latest",
-            "offset": 0,
-            "length": 40,
-        }
-    )
-    req = urllib.request.Request(
-        f"{API}?{params}",
-        headers={"User-Agent": "flitai-plan-diario/1.0"},
-    )
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-        payload = json.load(resp)
     rows = []
-    for item in payload.get("rows") or []:
-        row = item.get("row") or {}
-        if str(row.get("category") or "").lower() != "overall":
-            continue
-        rows.append(row)
-        if len(rows) >= BOARD_N:
+    offset = 0
+    while len(rows) < BOARD_N:
+        params = urllib.parse.urlencode(
+            {
+                "dataset": DATASET,
+                "config": config,
+                "split": "latest",
+                "offset": offset,
+                "length": PAGE,
+            }
+        )
+        req = urllib.request.Request(
+            f"{API}?{params}",
+            headers={"User-Agent": "flitai-plan-diario/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            payload = json.load(resp)
+        chunk = payload.get("rows") or []
+        if not chunk:
             break
+        for item in chunk:
+            row = item.get("row") or {}
+            if str(row.get("category") or "").lower() != "overall":
+                continue
+            rows.append(row)
+            if len(rows) >= BOARD_N:
+                break
+        if len(chunk) < PAGE:
+            break
+        offset += PAGE
     return rows
 
 
@@ -169,53 +185,60 @@ def _tier(row: dict) -> str | None:
     return row.get("tier") or arena_tier(row.get("model") or "")
 
 
-def first_in(rows: list[dict], tiers: tuple[str, ...], family: str | None, used: set[str]):
-    def take(require_family: bool):
-        for row in rows:
-            name = row.get("model") or ""
-            if name in used:
-                continue
-            if _tier(row) not in tiers:
-                continue
-            if require_family and family_of(name) != family:
-                continue
-            return dict(row)
-        return None
-
-    if family:
-        hit = take(True)
-        if hit:
-            return hit
-    return take(False)
+def first_in_family(rows: list[dict], tiers: tuple[str, ...], used: set[str]):
+    for row in rows:
+        name = row.get("model") or ""
+        if name in used or _tier(row) not in tiers:
+            continue
+        return dict(row)
+    return None
 
 
-def pick_three(rows: list[dict], task: dict) -> dict | None:
-    if not rows:
-        return None
-    want = task.get("pin_client") or task["client_hint"]
+def pick_three_family(rows: list[dict], family: str) -> list[dict]:
+    fam = [r for r in rows if family_of(r.get("model") or "") == family]
+    if not fam:
+        return []
     used: set[str] = set()
-    options = []
+    options: list[dict] = []
     for slot in SLOT_ORDER:
-        hit = first_in(rows, SLOT_TIERS[slot], want, used)
+        hit = first_in_family(fam, SLOT_TIERS[slot], used)
         if hit is None:
-            # Rellena con el siguiente no usado, de más caro a más barato.
-            rest = sorted(
-                (r for r in rows if (r.get("model") or "") not in used and _tier(r)),
-                key=lambda r: (-TIER_COST.get(_tier(r) or "", 0), r.get("rank") or 99),
-            )
-            hit = dict(rest[0]) if rest else dict(rows[0])
+            rest = [r for r in fam if (r.get("model") or "") not in used]
+            if slot == "economica":
+                rest.sort(key=lambda r: (TIER_COST.get(_tier(r) or "", 9), r.get("rank") or 99))
+            else:
+                rest.sort(key=lambda r: (-TIER_COST.get(_tier(r) or "", 0), r.get("rank") or 99))
+            hit = dict(rest[0]) if rest else None
+        if hit is None:
+            break
         name = hit.get("model") or ""
         used.add(name)
         hit["slot"] = slot
         hit["tier"] = _tier(hit)
+        hit["client"] = family
         options.append(hit)
-    rec = dict(options[1])
-    rec["client"] = want
+    return options
+
+
+def pick_task(rows: list[dict], task: dict) -> dict:
+    by_client = {}
+    allowed = CLIENTS
+    if task.get("pin_client"):
+        allowed = (task["pin_client"],)
+    for family in allowed:
+        opts = pick_three_family(rows, family)
+        if opts:
+            by_client[family] = opts
+    hint = task.get("pin_client") or task["client_hint"]
+    hint_opts = by_client.get(hint) or []
+    rec = dict(hint_opts[1] if len(hint_opts) > 1 else (hint_opts[0] if hint_opts else {}))
+    rec["client"] = hint
     rec["effort"] = task["effort"]
-    rec["options"] = options
+    rec["options"] = hint_opts
+    rec["by_client"] = by_client
     rec["note"] = (
-        "Tres opciones: mejor (Max/xHigh), equilibrada (High, sugerida), "
-        "económica (Medium/Flash). Traduce a lo que el cliente permita."
+        "Solo muestra familias de clientes que la persona tenga. "
+        "Tres opciones dentro de esa familia; nunca un modelo de otro proveedor."
     )
     return rec
 
@@ -228,37 +251,44 @@ def render_md(doc: dict) -> str:
         f"`{DATASET}` (Hugging Face, split `latest`, categoría `overall`).",
         "OpenRouter y servicios de pago no se usan. El daily lee esta tabla, no la API.",
         "",
-        "Cada tarea tiene **tres opciones**: mejor (Max/xHigh) → equilibrada (High, la sugerida) "
-        "→ económica (Medium/Flash). El daily las ofrece; no elige Max solo.",
-        "Traduce a lo que **puedas abrir** (`~/.agentbus/modelos-locales.md` si existe).",
+        "Por tarea y **por cliente**. El daily solo enseña los clientes que la persona "
+        "tenga (agentbus / carpetas / `~/.agentbus/modelos-locales.md`). Nunca un modelo "
+        "de un proveedor que no use.",
+        "Tres opciones en la misma familia: mejor (Max/xHigh) → equilibrada (High, sugerida) "
+        "→ económica (Medium/Flash).",
         "",
     ]
+    labels = {"mejor": "Mejor", "equilibrada": "Equilibrada (sugerida)", "economica": "Económica"}
     for t in doc["tasks"]:
         rec = t.get("recommendation") or {}
         lines.append(f"### {t['label']}")
         lines.append("")
-        lines.append(
-            f"Esfuerzo de la tarea: **{t['effort']}**. Cliente pista: **{rec.get('client') or t['client_hint']}**. "
-            f"Leaderboard: `{t['subset']}`."
-        )
+        lines.append(f"Esfuerzo: **{t['effort']}**. Leaderboard: `{t['subset']}`.")
         lines.append("")
-        lines.append("| Opción | Modelo | Tier | Rank Arena |")
-        lines.append("|---|---|---|---|")
-        opts = rec.get("options") or []
-        labels = {"mejor": "Mejor", "equilibrada": "Equilibrada (sugerida)", "economica": "Económica"}
-        for opt in opts:
-            lines.append(
-                "| {lab} | {model} | {tier} | {rank} |".format(
-                    lab=labels.get(opt.get("slot") or "", opt.get("slot")),
-                    model=opt.get("model") or "—",
-                    tier=opt.get("tier") or "—",
-                    rank=opt.get("rank") or "—",
+        by_client = rec.get("by_client") or {}
+        for family in CLIENTS:
+            opts = by_client.get(family) or []
+            if not opts:
+                continue
+            lines.append(f"#### {CLIENT_TITLE.get(family, family)}")
+            lines.append("")
+            lines.append("| Opción | Modelo | Tier | Rank Arena |")
+            lines.append("|---|---|---|---|")
+            for opt in opts:
+                lines.append(
+                    "| {lab} | {model} | {tier} | {rank} |".format(
+                        lab=labels.get(opt.get("slot") or "", opt.get("slot")),
+                        model=opt.get("model") or "—",
+                        tier=opt.get("tier") or "—",
+                        rank=opt.get("rank") or "—",
+                    )
                 )
-            )
-        lines.append("")
+            lines.append("")
     lines += [
         "",
         "## Tops por leaderboard",
+        "",
+        "Referencia Arena. **El daily no usa esta tabla:** solo los apartados por cliente de arriba, filtrados a lo que la persona tenga.",
         "",
     ]
     for name, rows in doc.get("leaderboards", {}).items():
@@ -305,7 +335,7 @@ def main() -> int:
 
     tasks_out = []
     for t in TASKS:
-        rec = pick_three(boards.get(t["subset"]) or [], t)
+        rec = pick_task(boards.get(t["subset"]) or [], t)
         item = dict(t)
         item["recommendation"] = rec
         tasks_out.append(item)

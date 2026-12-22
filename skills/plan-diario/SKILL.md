@@ -103,18 +103,28 @@ handoffs**, no como lista de ítems. Reescribe el archivo con el inventario vivo
 
 ## 4. Modelo y esfuerzo
 
-Lee `references/modelos.md`. **No** llames APIs de ranking. Si `generated_at`
-tiene más de 7 días, **ofrece** `actualizar-catalogo-modelos`. Capa local
-opcional: `~/.agentbus/modelos-locales.md`.
+Lee `references/modelos.md` (apartados **por cliente**). **No** llames APIs
+de ranking. Si `generated_at` tiene más de 7 días, **ofrece**
+`actualizar-catalogo-modelos`.
 
-**Siempre ofrece tres opciones** por sesión/tarea, en este orden:
+**Clientes que tiene esta persona** (en este orden):
 
-1. **Mejor** — Max/xHigh (más capaz, más caro).
-2. **Equilibrada** — High (**sugerida** para el gasto de la semana).
-3. **Económica** — Medium/Flash.
+1. `~/.agentbus/modelos-locales.md` o `.json` si existe: lista de familias
+   (`claude`, `cursor`, `codex`, `antigravity`) o de nombres de modelo.
+2. Si no: `bus_list_agents` (ids `claude-*`, `cursor-*`, `agy-*`/`gemini-*`,
+   `codex-*`) y carpetas `~/.claude`, `~/.cursor`, `~/.codex`, `~/.gemini`.
 
-No elijas Max solo. Di las tres, marca la equilibrada, y deja que la persona
-escoja. Si el cliente no tiene ese modelo, traduce al equivalente que sí abra.
+**No muestres un modelo cuyo proveedor no esté en esa lista.** Nada de Gemini
+si no hay Antigravity/Gemini; nada de GPT si no hay Codex; nada de Grok si no
+hay Cursor; nada de Claude si no hay Claude. No rellenes huecos con otro
+proveedor.
+
+Por cada sesión, elige **un cliente que sí tenga** y ofrece hasta **tres
+opciones de esa familia** (mejor Max/xHigh → equilibrada High, **sugerida** →
+económica Medium/Flash). Si Arena solo trae una o dos de esa familia, enseña
+esas, no inventes.
+
+Diseño UI sustancial: solo si hay Claude.
 
 | Esfuerzo de la tarea | Cuándo |
 |---|---|
