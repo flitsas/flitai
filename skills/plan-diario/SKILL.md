@@ -1,6 +1,6 @@
 ---
 name: plan-diario
-description: Organiza el plan de trabajo del día (daily) a partir de work items de Azure asignados a la persona, PRs abiertos y PRs que piden revisión. Calcula cuántas terminales abrir (2–5), en qué worktree hermano, con qué cliente, modelo y esfuerzo, y cómo se coordinan por agentbus. Úsala al arrancar el día, con /daily, o cuando haya varios ítems que repartir. No planifica una sola funcionalidad (eso es anna) ni sustituye el flujo a producción.
+description: Organiza el plan de trabajo del día (daily) a partir de work items de Azure asignados a la persona, PRs abiertos y PRs que piden revisión. Calcula sesiones (2–5), modelos y agentbus. Justo después inicia el modo plan de cómo se ejecuta el foco (esta sesión u otra). Úsala al arrancar el día o con /daily. No sustituye el flujo a producción.
 category: [planificacion]
 needs: [flujo-desarrollo]
 next: [michael, anna]
@@ -168,8 +168,36 @@ Catálogo modelos: <generated_at>
 ## Cola (sigue en alcance, no hoy salvo que se pida)
 ## Sesiones propuestas (no abrir ni crear worktrees todavía)
 Por sesión: tres modelos (mejor / equilibrada / económica)
+
+## Siguiente: plan de ejecución
+Esta sesión (modo plan) | u otra: cliente / cwd / Anna
 ```
 
-**Cierre:** el plan y una pregunta: si confirma foco y sesiones. No ejecutes
-`git worktree add`, no des el comando de worktree como siguiente paso, no
-actives ítems. Worktrees y terminales van **después** del sí.
+**Cierre del daily:** enseña el artefacto (foco, sesiones, tres modelos).
+Enseguida arranca el **plan de ejecución** de ese foco (cómo se va a hacer
+hoy), no te quedes solo en el inventario. No implementes, no crees worktrees,
+no pongas Active.
+
+## 7. Justo después: modo plan de ejecución
+
+El daily dice *qué* entra hoy. El paso siguiente es *cómo* se ejecuta el foco
+(archivos, orden, riesgos, criterios). Eso es planificación, no código.
+
+**Dónde:**
+
+- **Esta sesión**, si el cwd es el repo del foco principal (o home y el foco
+  no exige leer código de un producto). En Cursor/Grok: pasa a **Plan mode**
+  (`SwitchMode` `plan`) al entregar el daily. En Claude: modo plan / plan
+  if the client lo tiene. Sigue el formato de `anna` para épicas o bugs
+  medianos; para un seguimiento de QA, un plan corto basta.
+- **Otra sesión**, si esta es mala para planear ejecución: cwd de orquesta
+  en home y el foco es un repo concreto; modelo caro ya implementando; o
+  hace falta Claude Design. Propón esa sesión (cliente, modelo equilibrado
+  de **planificar**, cwd del repo, Anna). Pasa el foco por `bus_handoff`
+  (estado: inventario ya hecho, ítems del foco, restricciones). No discutan
+  el daily entre agentes.
+
+En el cierre, las dos cosas juntas: “¿confirmas el foco y la opción de
+modelo?” y “sigo en modo plan aquí / abre esta otra sesión para el plan”.
+Si la persona confirma el foco, el plan de ejecución cubre **solo ese foco**,
+no todo el inventario.
