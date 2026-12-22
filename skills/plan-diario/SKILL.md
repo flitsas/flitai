@@ -12,10 +12,16 @@ Empaqueta **hoy**, no una épica. Anna sigue siendo el plan de una funcionalidad
 `flujo-desarrollo` sigue siendo Azure → develop → staging → release.
 
 Cualquier terminal puede lanzarlo. Si esta sesión no conviene como orquesta
-(cwd de un solo repo, modelo caro ya implementando), dilo y pide otra.
+(cwd de un solo repo de producto, modelo caro ya implementando), dilo y pide
+otra; **no** descalifiques Claude por ser Claude.
 
 No implementes código de producto. No pongas work items en Active al listarlos:
 Active es al **empezar** esa tarea.
+
+Cada `/daily` **vuelve a consultar** Azure y GitHub. El archivo del día es
+memoria de handoffs, no el inventario. Si el cwd es un repo distinto al foco
+anterior, reordena el foco a ese repo; el inventario sigue siendo de todos los
+proyectos.
 
 ## 1. Contexto de sesiones y techo de hardware
 
@@ -34,16 +40,32 @@ Active es al **empezar** esa tarea.
 4. Mínimo **2**: orquesta + una de ejecución. Si el trabajo es uno solo y
    secuencial, 2 basta.
 
-Si otra sesión idle (p. ej. Cursor en el home) es mejor orquesta, indícalo.
+**Orquesta:** una sesión que no implementa. Preferible cwd amplio (home) e idle.
+Si esta es Claude en un repo de producto, puede **ejecutar**; propone otra
+(p. ej. Cursor idle en home) como orquesta. El catálogo sugiere Cursor para
+orquestar (modelo medio, no quemar Opus). Eso no impide que Claude orqueste
+si es la que está libre en el lugar adecuado.
 
 ## 2. Inventario (Azure, GitHub, git)
 
+Haz esto **antes** de leer `daily-*.md`.
+
 Org Azure: `https://dev.azure.com/FlitDevOps` (`AZDO_ORG_URL`).
 
-**Work items asignados a la persona** (`@Me`), no Closed/Removed, **todos los
-proyectos**. MCP Azure DevOps (`wit_query`) si está; si no, `az boards query`
-con WIQL equivalente. Cada ítem se ata al **repo de código** (casi siempre uno,
-a veces dos): README, remoto git, o lo que diga el proyecto.
+**Work items asignados a la persona** (`@Me`), **todos los proyectos**,
+excepto Closed y Removed. Incluye **New**, **Active**, **Resolved**, tags QA,
+DeployDEV/QA/PDN y ítems bloqueados (secretos, login, espera de otra persona).
+
+Orden al mostrar (prioridad, no exclusión):
+
+1. **En curso** — Active, DeployDEV, trabajo a medias, PRs abiertos.
+2. **En QA / certificación** — Resolved con tag QA, DeployQA, espera de QA o
+   pase a staging/release. Siguen en el plan (seguimiento, evidencias, aviso).
+3. **Bloqueados** — secretos, credenciales, login, decisión de la persona.
+   Siguen en el plan: el slice de hoy puede ser desbloquear o preparar, no
+   “fuera de alcance”.
+4. **New** — sin empezar. Candidatos de hoy, **después** de lo abierto.
+   Nunca los trates como fuera de alcance solo por estar New.
 
 **PRs GitHub:** abiertos de la persona y los que le piden review. Localiza el
 `gh` oficial (`gh --version` debe decir `gh version`; si no, `/usr/bin/gh`):
@@ -55,105 +77,79 @@ gh search prs --review-requested=@me --state=open --limit 50
 
 Azure Repos solo si ese proyecto no usa GitHub.
 
-**Git de cada repo que entre en el día:** `git fetch` en el clon **principal**.
-Actualiza `develop` (o la base del equipo) ahí, no en un worktree sucio. Si hay
-cambios locales, avisa; no hagas rebase a ciegas.
+Cada ítem se ata al **repo de código** (uno, a veces dos). El **cwd de esta
+sesión**, si es un clon de producto, **prioriza** esos ítems en el foco; no
+borres el resto del inventario.
 
-No abras dos ejecuciones sobre el mismo checkout. Worktrees **hermanos**:
+**Git:** `git fetch` en el clon **principal** de los repos del foco propuesto.
+No actualices a ciegas un worktree sucio. Avisa si hay cambios locales.
 
-```text
-<padre>/<repo>                 ← clon principal
-<padre>/<repo>-<slug>          ← worktree (slug = ab<id> o nombre de rama)
-```
-
-Ejemplo (tras confirmar con la persona):
-
-```bash
-git -C /ruta/flito fetch origin develop
-git -C /ruta/flito worktree add -b feature/ab1234 ../flito-ab1234 origin/develop
-```
-
-Pide la ruta exacta. No crees el worktree sin confirmación.
+Worktrees **hermanos** (`<padre>/<repo>-<slug>`), **solo tras confirmar** el
+foco. No crees ni pidas crear un worktree en el mensaje final del daily.
 
 ## 3. Empaquetar el día
 
-Ordena por dependencias, conflicto de árbol, tipo de trabajo y lo que cabe hoy.
+Elige un **foco** (1–2 hilos que quepan en el techo). El resto queda en
+**cola**, no en “fuera de alcance”.
 
-- Una épica no cabe entera: el daily dice el **slice de hoy**.
-- Diseño sustancial de UI → sesión **Claude** (Claude Design), no maqueta en Cursor.
-- Más focos que techo → elige hasta el techo y deja el resto fuera de hoy.
-- Siempre **pide** las terminales del plan recortado; no asumas que ya existen.
+- Una épica no cabe entera: slice de hoy, incluidos desbloqueos (secretos) y
+  seguimiento de QA.
+- Diseño sustancial de UI → sesión **Claude** (Claude Design).
+- New entra al foco si hay hueco después de lo abierto, o si la persona lo pide.
+- “Fuera de hoy” solo si la persona lo aplaza o está Closed.
+
+Luego lee `~/.agentbus/daily-YYYY-MM-DD.md` si existe: úsalo como **hecho /
+handoffs**, no como lista de ítems. Reescribe el archivo con el inventario vivo.
 
 ## 4. Modelo y esfuerzo
 
-Lee `references/modelos.md` (tabla). El JSON canónico es `references/modelos.json`.
-**No** llames APIs de ranking en el daily.
-
-Si `generated_at` tiene más de 7 días, **ofrece**
-`actualizar-catalogo-modelos` (script en el PATH). No lo ejecutes sin que lo
-pidan. Si el catálogo falta o falla, declara la fecha y sigue con lo que haya.
-
-Capa local opcional: `~/.agentbus/modelos-locales.md` (o `.json`) con lo que
-esta máquina puede abrir. Si no existe, pregunta o usa el `client_hint` del
-catálogo.
-
-Elige en el leaderboard de la tarea el modelo **disponible en el cliente de
-esa sesión**. Esfuerzo (no sale del leaderboard):
+Lee `references/modelos.md`. **No** llames APIs de ranking. Si `generated_at`
+tiene más de 7 días, **ofrece** `actualizar-catalogo-modelos`. Capa local
+opcional: `~/.agentbus/modelos-locales.md`.
 
 | Esfuerzo | Cuándo |
 |---|---|
 | high | plan de épica, arquitectura, bug sin causa, seguridad, review serio |
 | medium | implementar con plan y archivos acotados |
-| low | aplicar un plan cerrado, docs, chore, avisos |
-
-El nombre Arena `(Max)` / `(High)` / `(Medium)` es una pista, no sustituye la tabla.
+| low | aplicar un plan cerrado, docs, chore, avisos, seguimiento QA |
 
 ## 5. Grafo agentbus
 
-- Una **orquesta** que no implementa: reparte, recibe cierres, actualiza el daily.
-- Cada ejecución, al arrancar: leer el archivo del día y `bus_inbox`; al
-  terminar: `bus_handoff` (objetivo, hecho, siguiente, archivos, restricciones).
-  Estado, no historial.
-- Diff listo → aviso a `adriana` si está activa. Cambio de alcance → la persona.
-- Límite de saltos de agentbus: parar y preguntar.
+- Orquesta: reparte, recibe cierres, actualiza el daily. No implementa.
+- Ejecución: al arrancar, leer el archivo del día y `bus_inbox`; al terminar,
+  `bus_handoff` (estado, no historial).
+- Diff listo → `adriana` si está activa. Alcance → la persona.
+- Límite de saltos: parar y preguntar.
 
-## 6. Artefacto
+## 6. Artefacto y cierre
 
-Escríbelo en el chat **y** en
-`~/.agentbus/daily-YYYY-MM-DD.md` (o `$AGENTBUS_HOME/daily-YYYY-MM-DD.md`).
-No va al repo del producto. Las otras sesiones lo leen al empezar. Puedes
-borrar `daily-*.md` de días anteriores en esa carpeta.
+Escribe en el chat **y** en
+`~/.agentbus/daily-YYYY-MM-DD.md` (`$AGENTBUS_HOME` si está). No va al repo
+del producto. Borra `daily-*.md` de días anteriores si estorban.
 
 ```markdown
 # Daily YYYY-MM-DD
-Orquesta: <agente agentbus> (<cliente>, cwd)
-Techo: N (hardware: …; ya abiertas: …)
+Orquesta propuesta: …
+Techo: N
+Cwd de esta sesión: …
 Catálogo modelos: <generated_at>
 
+## Hecho / plan anterior
+(si había archivo; si no, omite)
+
 ## Inventario
-- AB#… — … — proyecto Azure — repo — estado
-- PR #… — … — review-requested | autor
+### En curso
+### En QA / certificación
+### Bloqueados
+### New (candidatos)
 
-## Fuera de hoy
-- …
+## Foco propuesto
+(prioriza el repo del cwd; 1–2 hilos)
 
-## Sesiones (pedir)
-### S1 — orquesta
-Cliente / modelo / esfuerzo / cwd
-Hace: …
-Habla con: …
-
-### S2 — AB#…
-Worktree: ../repo-ab…
-Rama: feature/…
-Cliente / modelo / esfuerzo / rol (anna, danny, …)
-Al terminar: bus_handoff a orquesta
+## Cola (sigue en alcance, no hoy salvo que se pida)
+## Sesiones propuestas (no abrir ni crear worktrees todavía)
 ```
 
-Pide confirmación del plan antes de crear worktrees o activar ítems.
-
-## Fuera de alcance de esta skill
-
-- Abrir terminales sola (lo hace la persona).
-- El plan de una funcionalidad (`anna`) o el pase a staging/release.
-- Servicios de ranking de pago; scraping de Arena.
+**Cierre:** el plan y una pregunta: si confirma foco y sesiones. No ejecutes
+`git worktree add`, no des el comando de worktree como siguiente paso, no
+actives ítems. Worktrees y terminales van **después** del sí.
