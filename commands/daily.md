@@ -1,3 +1,10 @@
+---
+name: daily
+description: Plan de trabajo del día (Azure, PRs, sesiones, modelos y agentbus)
+category: [planificacion]
+needs: [plan-diario]
+---
+
 Organiza el **plan de trabajo de hoy** siguiendo la skill `plan-diario`.
 
 Reúne work items de Azure DevOps asignados a la persona (todos los proyectos,
