@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-22",
+  "generated_at_utc": "2026-12-22T20:12:11Z",
+  "dataset": "lmarena-ai/leaderboard-dataset",
+  "source": "https://datasets-server.huggingface.co/rows",
+  "errors": [],
+  "leaderboards": {
+    "agent": [
+      {
+        "rank": 1,
+        "model": "Claude Fable 5.2 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 2,
+        "model": "GPT-6.3 Astra (Max)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 3,
+        "model": "Claude Opus 5.5 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 4,
+        "model": "Gemini 4 Neon (xHigh)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 5,
+        "model": "Gemini 4 Carbon (High)",
+        "organization": "google",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 6,
+        "model": "GPT-6.3 Astra (Medium)",
+        "organization": "openai",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 7,
+        "model": "Claude Sonnet 5.5 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 8,
+        "model": "Claude Opus 5.5 (High)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21"
+      }
+    ],
+    "text_style_control": [
+      {
+        "rank": 1,
+        "model": "GPT-6.3 Astra (Max)",
+        "organization": "openai",
+        "score": 1551.5404968490843,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 2,
+        "model": "Gemini 4 Carbon (High)",
+        "organization": "google",
+        "score": 1528.3065701988717,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 3,
+        "model": "Gemini 4 Argon (High)",
+        "organization": "google",
+        "score": 1523.0230609829914,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 4,
+        "model": "Gemini 4 Neon (xHigh)",
+        "organization": "google",
+        "score": 1514.028857164889,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 5,
+        "model": "Muse Wonder (Max)",
+        "organization": "meta",
+        "score": 1513.8151172197722,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 6,
+        "model": "Claude Fable 5.2 (Max)",
+        "organization": "anthropic",
+        "score": 1505.922259243448,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 7,
+        "model": "Claude Fable 5 (High)",
+        "organization": "anthropic",
+        "score": 1504.1048194316468,
+        "published": "2026-12-20"
+      },
+      {
+        "rank": 8,
+        "model": "Claude Opus 5.5 (High)",
+        "organization": "anthropic",
+        "score": 1503.3763181987533,
+        "published": "2026-12-20"
+      }
+    ],
+    "webdev": [
+      {
+        "rank": 1,
+        "model": "GPT-6.3 Astra (Max)",
+        "organization": "openai",
+        "score": 1939.4544139714376,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 2,
+        "model": "Claude Opus 5.5 (Max)",
+        "organization": "anthropic",
+        "score": 1819.8377505675621,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 3,
+        "model": "Claude Fable 5.2 (xHigh)",
+        "organization": "anthropic",
+        "score": 1817.2188773787552,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 4,
+        "model": "GPT-6.2 Astra (Max)",
+        "organization": "openai",
+        "score": 1780.198355122422,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 5,
+        "model": "Kimi K3.2 Flash (Max)",
+        "organization": "moonshot",
+        "score": 1775.8104231797734,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 6,
+        "model": "Claude Sonnet 5.5 (xHigh)",
+        "organization": "anthropic",
+        "score": 1771.2960801777858,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 7,
+        "model": "GPT-6 Astra (Max)",
+        "organization": "openai",
+        "score": 1766.3970925360622,
+        "published": "2026-12-21"
+      },
+      {
+        "rank": 8,
+        "model": "Gemini 4 Neon (xHigh)",
+        "organization": "google",
+        "score": 1761.2524209820704,
+        "published": "2026-12-21"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "plan",
+      "label": "Planificar / análisis",
+      "subset": "agent",
+      "effort": "high",
+      "client_hint": "claude",
+      "recommendation": {
+        "rank": 1,
+        "model": "Claude Fable 5.2 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "client": "claude",
+        "effort": "high"
+      }
+    },
+    {
+      "id": "orchestrate",
+      "label": "Orquestar el día / handoffs",
+      "subset": "agent",
+      "effort": "medium",
+      "client_hint": "cursor",
+      "recommendation": {
+        "rank": 1,
+        "model": "Claude Fable 5.2 (Max)",
+        "organization": "anthropic",
+        "score": null,
+        "published": "2026-12-21",
+        "client": "cursor",
+        "effort": "medium",
+        "note": "Ningún modelo del top Arena es típico de cursor; usa el mejor que tengas en ese cliente."
+      }
+    },
+    {
+      "id": "implement",
+      "label": "Implementar código",
+      "subset": "webdev",
+      "effort": "medium",
+      "client_hint": "claude",
+      "recommendation": {
+        "rank": 2,
+        "model": "Claude Opus 5.5 (Max)",
+        "organization": "anthropic",
+        "score": 1819.8377505675621,
+        "published": "2026-12-21",
+        "client": "claude",
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "review",
+      "label": "Revisar código o seguridad",
+      "subset": "webdev",
+      "effort": "high",
+      "client_hint": "claude",
+      "recommendation": {
+        "rank": 2,
+        "model": "Claude Opus 5.5 (Max)",
+        "organization": "anthropic",
+        "score": 1819.8377505675621,
+        "published": "2026-12-21",
+        "client": "claude",
+        "effort": "high"
+      }
+    },
+    {
+      "id": "design_ui",
+      "label": "Diseño de interfaz (Claude Design)",
+      "subset": "webdev",
+      "effort": "high",
+      "client_hint": "claude",
+      "pin_client": "claude",
+      "recommendation": {
+        "rank": 2,
+        "model": "Claude Opus 5.5 (Max)",
+        "organization": "anthropic",
+        "score": 1819.8377505675621,
+        "published": "2026-12-21",
+        "client": "claude",
+        "effort": "high"
+      }
+    },
+    {
+      "id": "chat",
+      "label": "Docs, Q&A, chores",
+      "subset": "text_style_control",
+      "effort": "low",
+      "client_hint": "cursor",
+      "recommendation": {
+        "rank": 1,
+        "model": "GPT-6.3 Astra (Max)",
+        "organization": "openai",
+        "score": 1551.5404968490843,
+        "published": "2026-12-20",
+        "client": "cursor",
+        "effort": "low",
+        "note": "Ningún modelo del top Arena es típico de cursor; usa el mejor que tengas en ese cliente."
+      }
+    }
+  ]
+}

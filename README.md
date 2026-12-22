@@ -103,12 +103,19 @@ proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 | Nombre | Descripción |
 |---|---|
 | `flujo-desarrollo` | De la épica de Azure a producción: develop → staging → release, con evidencias y estados del work item |
+| `plan-diario` | Plan de trabajo del día: ítems de Azure, PRs, sesiones (2–5), modelo y agentbus |
 | `disenar-agentes-proyecto` | Crea los agentes, reglas, comandos y skills específicos de un proyecto (en `.flitai/`) a partir de su negocio y arquitectura |
 | `diseno-interfaces` | Diseña interfaces con personalidad según la marca de cada proyecto, prepara maquetas revisables y guía su validación visual |
 | `sistema-de-identidad` | Crea o actualiza el sistema de marca del proyecto y revisa coherencia |
 | `pieza-grafica` | Produce o adapta una pieza gráfica en SVG o PPTX |
 | `revision-de-pieza` | Contrasta pieza o páginas estáticas con el pedido y la marca |
 | `checklist-licencias` | Comprueba fuentes, fotos e iconos antes de entregar una pieza |
+
+### Comandos
+
+| Nombre | Descripción |
+|---|---|
+| `daily` | Lanza `plan-diario`: inventario de hoy, sesiones, modelos y agentbus |
 
 ### Scripts
 
@@ -121,6 +128,7 @@ proyecto. La skill `disenar-agentes-proyecto` guía su diseño.
 | `az-estado` | Cambia el estado de un work item (Active, Resolved...) |
 | `az-pr` | Crea un PR en Azure DevOps desde la rama actual |
 | `az-build` | Lista ejecuciones de pipelines y muestra sus logs |
+| `actualizar-catalogo-modelos` | Refresca el catálogo Arena (HF, gratis) de `plan-diario`; no corre solo |
 
 ### Reglas
 
