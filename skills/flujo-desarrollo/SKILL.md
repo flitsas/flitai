@@ -21,8 +21,9 @@ principal; no actives a nadie sin preguntar.
 ## 0. Inicio — activar el trabajo en Azure
 
 - Si arrancas el **día** con varios ítems (épicas, bugs, PRs), primero
-  `plan-diario` (`/daily`): inventario, sesiones y, enseguida, modo plan
-  de **cómo** se ejecuta el foco. Esta skill cubre **una** funcionalidad
+  `plan-diario` (`/daily`): **turno 1** muestra el estado (inventario,
+  sesiones); **turno 2**, cuando la persona ya lo vio, cierra foco y el
+  plan de **cómo** se ejecuta. Esta skill cubre **una** funcionalidad
   hasta producción, no el daily.
 - Al empezar a trabajar **ese** work item, **actívalo**: `az-estado <id> Active`.
 - Lee el requerimiento completo (descripción, criterios de aceptación,

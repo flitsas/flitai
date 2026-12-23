@@ -16,8 +16,13 @@ Calcula el techo 2–5 y propone sesiones. Detecta qué clientes tiene la person
 y **solo ofrece modelos de esos proveedores**. Hasta tres opciones (mejor →
 equilibrada → económica); sugiere la equilibrada.
 
-**Justo después del artefacto:** inicia el plan de **cómo** se ejecuta el
-foco (modo Plan en esta sesión si el cwd sirve; si no, sugiere otra con Anna
-en el repo). En Cursor/Grok usa el modo plan del cliente. **No implementes.
-No crees worktrees.** Pregunta foco, modelo, y si el plan sigue aquí u otra
-sesión.
+**Turno 1 — estado, no decisiones.** Pega el artefacto **completo** en el
+chat (inventario, hardware, PRs, foco propuesto, cola, sesiones). El archivo
+`daily-*.md` no sustituye ese mensaje. **Prohibido** en este turno:
+`AskQuestion`, `SwitchMode`, “¿con qué vamos a trabajar?”, confirmar modelo
+o arrancar el plan de ejecución. Cierra con una línea: que lea el estado y,
+cuando quiera, cierre foco.
+
+**Turno 2 — solo después** de que la persona haya visto el estado: pregunta
+foco, modelo, y si el plan sigue aquí u otra sesión. En Cursor/Grok, modo
+plan **entonces**, no antes. **No implementes. No crees worktrees.**

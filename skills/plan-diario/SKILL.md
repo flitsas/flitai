@@ -1,6 +1,6 @@
 ---
 name: plan-diario
-description: Organiza el plan de trabajo del día (daily) a partir de work items de Azure asignados a la persona, PRs abiertos y PRs que piden revisión. Calcula sesiones (2–5), modelos y agentbus. Justo después inicia el modo plan de cómo se ejecuta el foco (esta sesión u otra). Úsala al arrancar el día o con /daily. No sustituye el flujo a producción.
+description: Organiza el plan de trabajo del día (daily) a partir de work items de Azure asignados a la persona, PRs abiertos y PRs que piden revisión. Calcula sesiones (2–5), modelos y agentbus. Primero muestra el estado completo; las preguntas de foco/modelo van en un turno después. Úsala al arrancar el día o con /daily. No sustituye el flujo a producción.
 category: [planificacion]
 needs: [flujo-desarrollo]
 next: [michael, anna]
@@ -22,6 +22,19 @@ Cada `/daily` **vuelve a consultar** Azure y GitHub. El archivo del día es
 memoria de handoffs, no el inventario. Si el cwd es un repo distinto al foco
 anterior, reordena el foco a ese repo; el inventario sigue siendo de todos los
 proyectos.
+
+## Dos turnos (hard-stop)
+
+`/daily` es **primero ver, después decidir**. No mezclarlos.
+
+| Turno | Qué hace | Qué no hace |
+|---|---|---|
+| **1 — estado** | Consulta Azure, GitHub y hardware. Escribe `daily-YYYY-MM-DD.md`. **Pega el artefacto completo en el chat** (inventario, techo, foco propuesto, cola, sesiones y modelos). Cierra con una sola línea: que la persona lea y, cuando quiera, cierre foco. | `AskQuestion`, `SwitchMode`, “¿con qué vamos a trabajar?”, confirmar modelo, arrancar plan de ejecución, crear worktrees |
+| **2 — decisiones** | Solo **después** de que la persona haya visto el estado (siguiente mensaje, “ok”, “sigue”, “foco X”). Entonces pregunta foco, modelo y si el plan sigue aquí u otra sesión. | Inventario otra vez; implementar; Active; worktrees |
+
+El archivo en `~/.agentbus/` **no sustituye** el mensaje: si el estado no está
+en el chat, el daily falló. Un formulario de preguntas **antes** o **en lugar**
+del artefacto también es fallo.
 
 ## 1. Contexto de sesiones y techo de hardware
 
@@ -85,11 +98,12 @@ borres el resto del inventario.
 No actualices a ciegas un worktree sucio. Avisa si hay cambios locales.
 
 Worktrees **hermanos** (`<padre>/<repo>-<slug>`), **solo tras confirmar** el
-foco. No crees ni pidas crear un worktree en el mensaje final del daily.
+foco. No crees ni pidas crear un worktree en el mensaje del turno 1.
 
 ## 3. Empaquetar el día
 
-Elige un **foco** (1–2 hilos que quepan en el techo). El resto queda en
+Elige un **foco propuesto** (1–2 hilos que quepan en el techo) y escríbelo
+en el artefacto. **No lo preguntes en el turno 1.** El resto queda en
 **cola**, no en “fuera de alcance”.
 
 - Una épica no cabe entera: slice de hoy, incluidos desbloqueos (secretos) y
@@ -105,7 +119,8 @@ handoffs**, no como lista de ítems. Reescribe el archivo con el inventario vivo
 
 Lee `references/modelos.md` (apartados **por cliente**). **No** llames APIs
 de ranking. Si `generated_at` tiene más de 7 días, **ofrece**
-`actualizar-catalogo-modelos`.
+`actualizar-catalogo-modelos` (en el artefacto, no como pregunta suelta del
+turno 1).
 
 **Clientes que tiene esta persona** (en este orden):
 
@@ -119,10 +134,10 @@ si no hay Antigravity/Gemini; nada de GPT si no hay Codex; nada de Grok si no
 hay Cursor; nada de Claude si no hay Claude. No rellenes huecos con otro
 proveedor.
 
-Por cada sesión, elige **un cliente que sí tenga** y ofrece hasta **tres
-opciones de esa familia** (mejor Max/xHigh → equilibrada High, **sugerida** →
-económica Medium/Flash). Si Arena solo trae una o dos de esa familia, enseña
-esas, no inventes.
+Por cada sesión, elige **un cliente que sí tenga** y lista hasta **tres
+opciones de esa familia** en el artefacto (mejor Max/xHigh → equilibrada High,
+**sugerida** → económica Medium/Flash). Si Arena solo trae una o dos de esa
+familia, enseña esas, no inventes.
 
 Diseño UI sustancial: solo si hay Claude.
 
@@ -140,7 +155,7 @@ Diseño UI sustancial: solo si hay Claude.
 - Diff listo → `adriana` si está activa. Alcance → la persona.
 - Límite de saltos: parar y preguntar.
 
-## 6. Artefacto y cierre
+## 6. Artefacto (turno 1)
 
 Escribe en el chat **y** en
 `~/.agentbus/daily-YYYY-MM-DD.md` (`$AGENTBUS_HOME` si está). No va al repo
@@ -169,27 +184,31 @@ Catálogo modelos: <generated_at>
 ## Sesiones propuestas (no abrir ni crear worktrees todavía)
 Por sesión: tres modelos (mejor / equilibrada / económica)
 
-## Siguiente: plan de ejecución
-Esta sesión (modo plan) | u otra: cliente / cwd / Anna
+## Siguiente
+Cuando hayas leído el estado, cierra foco / modelo / dónde planear.
 ```
 
-**Cierre del daily:** enseña el artefacto (foco, sesiones, tres modelos).
-Enseguida arranca el **plan de ejecución** de ese foco (cómo se va a hacer
-hoy), no te quedes solo en el inventario. No implementes, no crees worktrees,
-no pongas Active.
+**Cierre del turno 1:** el mensaje al humano **es** ese artefacto, visible,
+completo. Una línea al final basta (“Cuando lo hayas leído, dime y cerramos
+foco”). **Para.** No implementes, no crees worktrees, no pongas Active, no
+llames `AskQuestion` ni `SwitchMode`.
 
-## 7. Justo después: modo plan de ejecución
+## 7. Turno 2: decisiones y plan de ejecución
 
-El daily dice *qué* entra hoy. El paso siguiente es *cómo* se ejecuta el foco
-(archivos, orden, riesgos, criterios). Eso es planificación, no código.
+Solo cuando la persona ya vio el estado. El daily decía *qué* entra hoy; ahora
+se confirma y se planea *cómo* (archivos, orden, riesgos, criterios). Eso es
+planificación, no código.
 
-**Dónde:**
+Pregunta entonces (sí `AskQuestion` / texto): foco, opción de modelo, y si el
+plan sigue **aquí** u **otra sesión**. No reimprmas el inventario entero.
+
+**Dónde (tras confirmar el foco):**
 
 - **Esta sesión**, si el cwd es el repo del foco principal (o home y el foco
-  no exige leer código de un producto). En Cursor/Grok: pasa a **Plan mode**
-  (`SwitchMode` `plan`) al entregar el daily. En Claude: modo plan / plan
-  if the client lo tiene. Sigue el formato de `anna` para épicas o bugs
-  medianos; para un seguimiento de QA, un plan corto basta.
+  no exige leer código de un producto). En Cursor/Grok: `SwitchMode` `plan`
+  **en este turno 2**, no en el 1. En Claude: modo plan si el cliente lo tiene.
+  Sigue el formato de `anna` para épicas o bugs medianos; para un seguimiento
+  de QA, un plan corto basta.
 - **Otra sesión**, si esta es mala para planear ejecución: cwd de orquesta
   en home y el foco es un repo concreto; modelo caro ya implementando; o
   hace falta Claude Design. Propón esa sesión (cliente, modelo equilibrado
@@ -197,7 +216,5 @@ El daily dice *qué* entra hoy. El paso siguiente es *cómo* se ejecuta el foco
   (estado: inventario ya hecho, ítems del foco, restricciones). No discutan
   el daily entre agentes.
 
-En el cierre, las dos cosas juntas: “¿confirmas el foco y la opción de
-modelo?” y “sigo en modo plan aquí / abre esta otra sesión para el plan”.
 Si la persona confirma el foco, el plan de ejecución cubre **solo ese foco**,
 no todo el inventario.
